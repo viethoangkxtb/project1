@@ -104,7 +104,7 @@ public class RoomsUIController implements Initializable {
         roomList = FXCollections.observableArrayList();
         usedRoomList = FXCollections.observableArrayList();
         availableRoomList = FXCollections.observableArrayList();
-        getDataList();
+        //getDataList();
 
         idColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("id"));
         addButtonToTable();
