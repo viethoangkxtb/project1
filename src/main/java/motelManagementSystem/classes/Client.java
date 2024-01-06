@@ -61,7 +61,7 @@ public class Client {
         return address;
     }
 
-    public void getAddress(String address) {
+    public void setAddress(String address) {
         this.address = address;
     }
 }
