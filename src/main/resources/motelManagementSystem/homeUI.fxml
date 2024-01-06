@@ -67,7 +67,7 @@
                                     <Insets top="5.0" />
                                  </HBox.margin>
                               </FontAwesomeIcon>
-                              <Label fx:id="devicesButton" onMouseClicked="#switchToDevices" prefHeight="30.0" prefWidth="203.0" text="Rooms" textAlignment="CENTER">
+                              <Label fx:id="devicesButton" onMouseClicked="#switchToRooms" prefHeight="30.0" prefWidth="203.0" text="Rooms" textAlignment="CENTER">
                                  <font>
                                     <Font size="20.0" />
                                  </font>

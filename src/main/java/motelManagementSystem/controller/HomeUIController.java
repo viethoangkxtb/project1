@@ -15,8 +15,8 @@ public class HomeUIController {
         App.setRoot("manageUI");
     }
     @FXML
-    public void switchToDevices() throws IOException {
-        App.setRoot("devicesUI");
+    public void switchToRooms() throws IOException {
+        App.setRoot("roomsUI");
     }
     @FXML
     public void switchToClients() throws IOException {

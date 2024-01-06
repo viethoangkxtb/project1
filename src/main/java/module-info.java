@@ -1,6 +1,7 @@
 module motelManagementSystem {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.sql;
 
 
     opens motelManagementSystem to javafx.fxml;
