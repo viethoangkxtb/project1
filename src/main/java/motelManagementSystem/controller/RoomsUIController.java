@@ -29,7 +29,11 @@ public class RoomsUIController implements Initializable {
     @FXML
     private HBox editButtons;
     @FXML
-    private TableView<Room> table;
+    private TableView<Room> allRoomsTable;
+    @FXML
+    private TableView<Room> usedRoomsTable;
+    @FXML
+    private TableView<Room> availableRoomsTable;
     @FXML
     private TableColumn<Room, Integer> idColumn;
     @FXML
@@ -43,13 +47,47 @@ public class RoomsUIController implements Initializable {
     @FXML
     private TableColumn<Room, Integer> waterColumn;
     @FXML
-    private TableColumn<Room, Integer> wifiColumn;
-    @FXML
     private TableColumn<Room, Integer> extraColumn;
     @FXML
-    private TableColumn<Room, Integer> totalColumn;
+    private TableColumn<Room, String> decriptionColumn;
     @FXML
     private TableColumn<Room, String> statusColumn;
+    @FXML
+    private TableColumn<Room, Integer> idUsedColumn;
+    @FXML
+    private TableColumn<Room, String> nameUsedColumn;
+    @FXML
+    private TableColumn<Room, String> sizeUsedColumn;
+    @FXML
+    private TableColumn<Room, Integer> moneyUsedColumn;
+    @FXML
+    private TableColumn<Room, Integer> energyUsedColumn;
+    @FXML
+    private TableColumn<Room, Integer> waterUsedColumn;
+    @FXML
+    private TableColumn<Room, Integer> extraUsedColumn;
+    @FXML
+    private TableColumn<Room, String> decriptionUsedColumn;
+    @FXML
+    private TableColumn<Room, String> statusUsedColumn;
+    @FXML
+    private TableColumn<Room, Integer> idAvailabelColumn;
+    @FXML
+    private TableColumn<Room, String> nameAvailabelColumn;
+    @FXML
+    private TableColumn<Room, String> sizeAvailabelColumn;
+    @FXML
+    private TableColumn<Room, Integer> moneyAvailabelColumn;
+    @FXML
+    private TableColumn<Room, Integer> energyAvailabelColumn;
+    @FXML
+    private TableColumn<Room, Integer> waterAvailabelColumn;
+    @FXML
+    private TableColumn<Room, Integer> extraAvailabelColumn;
+    @FXML
+    private TableColumn<Room, String> decriptionAvailabelColumn;
+    @FXML
+    private TableColumn<Room, String> statusAvailabelColumn;
     @FXML
     private TableColumn<Room, Void> editColumn;
     @FXML
@@ -70,7 +108,7 @@ public class RoomsUIController implements Initializable {
     private TextField totalTextField;
     @FXML
     private TextField statusTextField;
-    private ObservableList<Room> roomList;
+    private ObservableList<Room> allRoomList;
     private ObservableList<Room> usedRoomList;
     private ObservableList<Room> availableRoomList;
     private Room room;
@@ -101,12 +139,44 @@ public class RoomsUIController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        roomList = FXCollections.observableArrayList();
+        allRoomList = FXCollections.observableArrayList();
         usedRoomList = FXCollections.observableArrayList();
         availableRoomList = FXCollections.observableArrayList();
         //getDataList();
 
         idColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("id"));
+        nameColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("name"));
+        sizeColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("size"));
+        statusColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("status"));
+        moneyColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("money"));
+        waterColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("water"));
+        energyColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("energy"));
+        extraColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("extra"));
+        decriptionColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("decription"));
+        allRoomsTable.setItems(allRoomList);
+
+        idUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("id"));
+        nameUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("name"));
+        sizeUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("size"));
+        statusUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("status"));
+        moneyUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("money"));
+        waterUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("water"));
+        energyUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("energy"));
+        extraUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("extra"));
+        decriptionUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("decription"));
+        usedRoomsTable.setItems(usedRoomList);
+
+        idColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("id"));
+        nameColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("name"));
+        sizeColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("size"));
+        statusColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("status"));
+        moneyColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("money"));
+        waterColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("water"));
+        energyColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("energy"));
+        extraColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("extra"));
+        decriptionColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("decription"));
+        allRoomsTable.setItems(allRoomList);
+
         addButtonToTable();
     }
 
@@ -198,12 +268,12 @@ public class RoomsUIController implements Initializable {
         newRoom.setExtra(Integer.parseInt(extraTextField.getText()));
         newRoom.setTotal(Integer.parseInt(totalTextField.getText()));
         newRoom.setStatus(statusTextField.getText());
-        roomList.add(newRoom);
+        allRoomList.add(newRoom);
         closePopup();
     }
 
     public void deleteDevice(ActionEvent event) {
-        roomList.remove(room);
+        allRoomList.remove(room);
         closePopup();
     }
 
@@ -220,8 +290,8 @@ public class RoomsUIController implements Initializable {
         updateRoom.setTotal(Integer.parseInt(totalTextField.getText()));
         updateRoom.setStatus(statusTextField.getText());
         int i = 0;
-        if (roomList.get(i).equals(room))
-            roomList.set(i, updateRoom);
+        if (allRoomList.get(i).equals(room))
+            allRoomList.set(i, updateRoom);
         closePopup();
     }
 }

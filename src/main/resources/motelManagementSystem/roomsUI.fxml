@@ -137,7 +137,7 @@
                               <Font size="30.0" />
                            </font>
                         </Text>
-                        <TableView fx:id="table" layoutX="14.0" layoutY="67.0" prefHeight="615.0" prefWidth="682.0">
+                        <TableView fx:id="allRoomsTable" layoutX="14.0" layoutY="67.0" prefHeight="615.0" prefWidth="682.0">
                            <columns>
                               <TableColumn fx:id="numberColumn" prefWidth="58.40003967285156" text="Number" />
                               <TableColumn fx:id="nameColumn" prefWidth="145.60003662109375" text="Name" />

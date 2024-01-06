@@ -1,45 +1,47 @@
 package motelManagementSystem.classes;
 
 public class Room {
-    private String number;
+    private int id;
     private String name;
+    private String size;
+    private String status;
     private int money;
     private int energy;
     private int water;
-    private int wifi;
     private int extra;
     private int total;
-    private String status;
+    private String decription;
 
     public Room() {
     }
 
-    public Room(String number, String name, int money, int energy, int water, int wifi, int extra, int total, String status) {
-        this.number = number;
+    public Room(int id, String name, String size, String status, int money, int energy, int water, int extra, int total, String decription) {
+        this.id = id;
         this.name = name;
+        this.size = size;
+        this.status = status;
         this.money = money;
         this.energy = energy;
         this.water = water;
-        this.wifi = wifi;
         this.extra = extra;
         this.total = total;
-        this.status = status;
+        this.decription = decription;
     }
 
-    public String getNumber() {
-        return number;
+    public int getId() {
+        return id;
     }
 
-    public int getTotal() {
-        return total;
+    public void setId(int id) {
+        this.id = id;
     }
 
-    public void setTotal(int total) {
-        this.total = total;
+    public String getDecription() {
+        return decription;
     }
 
-    public void setNumber(String number) {
-        this.number = number;
+    public void setDecription(String decription) {
+        this.decription = decription;
     }
 
     public String getName() {
@@ -48,6 +50,14 @@ public class Room {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getSize() {
+        return size;
+    }
+
+    public void setSize(String size) {
+        this.size = size;
     }
 
     public String getStatus() {
@@ -82,19 +92,19 @@ public class Room {
         this.water = water;
     }
 
-    public int getWifi() {
-        return wifi;
-    }
-
-    public void setWifi(int wifi) {
-        this.wifi = wifi;
-    }
-
     public int getExtra() {
         return extra;
     }
 
     public void setExtra(int extra) {
         this.extra = extra;
+    }
+
+    public int getTotal() {
+        return total;
+    }
+
+    public void setTotal(int total) {
+        this.total = total;
     }
 }
