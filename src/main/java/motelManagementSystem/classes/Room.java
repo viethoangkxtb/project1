@@ -2,30 +2,28 @@ package motelManagementSystem.classes;
 
 public class Room {
     private int id;
-    private String name;
     private String size;
     private String status;
     private int money;
-    private int energy;
+    private int electric;
     private int water;
     private int extra;
     private int total;
-    private String decription;
+    private String description;
 
     public Room() {
     }
 
-    public Room(int id, String name, String size, String status, int money, int energy, int water, int extra, int total, String decription) {
+    public Room(int id, String size, String status, int money, int electric, int water, int extra, int total, String description) {
         this.id = id;
-        this.name = name;
         this.size = size;
         this.status = status;
         this.money = money;
-        this.energy = energy;
+        this.electric = electric;
         this.water = water;
         this.extra = extra;
         this.total = total;
-        this.decription = decription;
+        this.description = description;
     }
 
     public int getId() {
@@ -36,20 +34,12 @@ public class Room {
         this.id = id;
     }
 
-    public String getDecription() {
-        return decription;
+    public String getDescription() {
+        return description;
     }
 
-    public void setDecription(String decription) {
-        this.decription = decription;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public String getSize() {
@@ -76,12 +66,12 @@ public class Room {
         this.money = money;
     }
 
-    public int getEnergy() {
-        return energy;
+    public int getElectric() {
+        return electric;
     }
 
-    public void setEnergy(int energy) {
-        this.energy = energy;
+    public void setElectric(int electric) {
+        this.electric = electric;
     }
 
     public int getWater() {

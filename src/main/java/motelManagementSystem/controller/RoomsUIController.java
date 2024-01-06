@@ -5,6 +5,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.effect.BoxBlur;
@@ -23,7 +24,9 @@ public class RoomsUIController implements Initializable {
     @FXML
     private AnchorPane mainWindow;
     @FXML
-    private AnchorPane addAndEditWindow;
+    private AnchorPane editWindow;
+    @FXML
+    private AnchorPane addWindow;
     @FXML
     private HBox addButtons;
     @FXML
@@ -37,77 +40,91 @@ public class RoomsUIController implements Initializable {
     @FXML
     private TableColumn<Room, Integer> idColumn;
     @FXML
-    private TableColumn<Room, String> nameColumn;
-    @FXML
     private TableColumn<Room, String> sizeColumn;
     @FXML
     private TableColumn<Room, Integer> moneyColumn;
     @FXML
-    private TableColumn<Room, Integer> energyColumn;
+    private TableColumn<Room, Integer> electricColumn;
     @FXML
     private TableColumn<Room, Integer> waterColumn;
     @FXML
     private TableColumn<Room, Integer> extraColumn;
     @FXML
-    private TableColumn<Room, String> decriptionColumn;
+    private TableColumn<Room, String> descriptionColumn;
     @FXML
     private TableColumn<Room, String> statusColumn;
     @FXML
     private TableColumn<Room, Integer> idUsedColumn;
-    @FXML
-    private TableColumn<Room, String> nameUsedColumn;
+
     @FXML
     private TableColumn<Room, String> sizeUsedColumn;
     @FXML
     private TableColumn<Room, Integer> moneyUsedColumn;
     @FXML
-    private TableColumn<Room, Integer> energyUsedColumn;
+    private TableColumn<Room, Integer> electricUsedColumn;
     @FXML
     private TableColumn<Room, Integer> waterUsedColumn;
     @FXML
     private TableColumn<Room, Integer> extraUsedColumn;
     @FXML
-    private TableColumn<Room, String> decriptionUsedColumn;
+    private TableColumn<Room, String> descriptionUsedColumn;
     @FXML
     private TableColumn<Room, String> statusUsedColumn;
+
     @FXML
     private TableColumn<Room, Integer> idAvailabelColumn;
-    @FXML
-    private TableColumn<Room, String> nameAvailabelColumn;
     @FXML
     private TableColumn<Room, String> sizeAvailabelColumn;
     @FXML
     private TableColumn<Room, Integer> moneyAvailabelColumn;
     @FXML
-    private TableColumn<Room, Integer> energyAvailabelColumn;
+    private TableColumn<Room, Integer> electricAvailabelColumn;
     @FXML
     private TableColumn<Room, Integer> waterAvailabelColumn;
     @FXML
     private TableColumn<Room, Integer> extraAvailabelColumn;
     @FXML
-    private TableColumn<Room, String> decriptionAvailabelColumn;
+    private TableColumn<Room, String> descriptionAvailabelColumn;
     @FXML
     private TableColumn<Room, String> statusAvailabelColumn;
     @FXML
     private TableColumn<Room, Void> editColumn;
     @FXML
-    private TextField numberTextField;
+    private TableColumn<Room, Void> editUsedColumn;
     @FXML
-    private TextField nameTextField;
+    private TableColumn<Room, Void> editAvailableColumn;
+    @FXML
+    private TextField idTextField;
+    @FXML
+    private TextField sizeTextField;
     @FXML
     private TextField moneyTextField;
     @FXML
-    private TextField energyTextField;
+    private TextField electricTextField;
     @FXML
     private TextField waterTextField;
     @FXML
-    private TextField wifiTextField;
-    @FXML
     private TextField extraTextField;
     @FXML
-    private TextField totalTextField;
+    private TextField descriptionTextField;
     @FXML
     private TextField statusTextField;
+    @FXML
+    private TextField idEditTextField;
+    @FXML
+    private TextField sizeEditTextField;
+    @FXML
+    private TextField moneyEditTextField;
+    @FXML
+    private TextField electricEditTextField;
+    @FXML
+    private TextField waterEditTextField;
+    @FXML
+    private TextField extraEditTextField;
+    @FXML
+    private TextField descriptionEditTextField;
+    @FXML
+    private TextField statusEditTextField;
     private ObservableList<Room> allRoomList;
     private ObservableList<Room> usedRoomList;
     private ObservableList<Room> availableRoomList;
@@ -145,43 +162,72 @@ public class RoomsUIController implements Initializable {
         //getDataList();
 
         idColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("id"));
-        nameColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("name"));
+        //nameColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("name"));
         sizeColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("size"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("status"));
         moneyColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("money"));
         waterColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("water"));
-        energyColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("energy"));
+        electricColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("electric"));
         extraColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("extra"));
-        decriptionColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("decription"));
+        descriptionColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("description"));
         allRoomsTable.setItems(allRoomList);
 
         idUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("id"));
-        nameUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("name"));
+        //nameUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("name"));
         sizeUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("size"));
         statusUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("status"));
         moneyUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("money"));
         waterUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("water"));
-        energyUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("energy"));
+        electricUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("electric"));
         extraUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("extra"));
-        decriptionUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("decription"));
+        descriptionUsedColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("description"));
         usedRoomsTable.setItems(usedRoomList);
 
-        idColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("id"));
-        nameColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("name"));
-        sizeColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("size"));
-        statusColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("status"));
-        moneyColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("money"));
-        waterColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("water"));
-        energyColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("energy"));
-        extraColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("extra"));
-        decriptionColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("decription"));
-        allRoomsTable.setItems(allRoomList);
+        idAvailabelColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("id"));
+        //nameAvailabelColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("name"));
+        sizeAvailabelColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("size"));
+        statusAvailabelColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("status"));
+        moneyAvailabelColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("money"));
+        waterAvailabelColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("water"));
+        electricAvailabelColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("electric"));
+        extraAvailabelColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("extra"));
+        descriptionAvailabelColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("description"));
+        availableRoomsTable.setItems(availableRoomList);
 
-        addButtonToTable();
+        addButtonToTable(editColumn);
+        addButtonToTable(editUsedColumn);
+        addButtonToTable(editAvailableColumn);
     }
+    // Lấy dữ liệu từ database
+//    private void getDataList() {
+//        DatabaseConnection catConn = new DatabaseConnection();
+//        Connection connectDB = catConn.getConnection();
+//
+//        String selectAllData ="SELECT * FROM Device";
+//        try {
+//            PreparedStatement statement = connectDB.prepareStatement(selectAllData);
+//            ResultSet rs = statement.executeQuery();
+//
+//            while (rs.next()) {
+//                Device newDevice = new Device();
+//                newDevice.setId(rs.getString("ID"));
+//                newDevice.setName(rs.getNString("Name"));
+//                newDevice.setAmount(rs.getInt("Amount"));
+//                newDevice.setUsable(rs.getInt("Usable"));
+//                newDevice.setBroken(rs.getInt("Broken"));
+//                newDevice.setDescription(rs.getNString("Description"));
+//                deviceList.add(newDevice);
+//                if (newDevice.getBroken() != 0)
+//                    brokenList.add(newDevice);
+//            }
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//            e.getCause();
+//        }
+//    }
 
     //Thêm các nút edit vào các hàng
-    private void addButtonToTable() {
+    private void addButtonToTable(TableColumn<Room, Void> editColumn) {
         Callback<TableColumn<Room, Void>, TableCell<Room, Void>> cellFactory = new Callback<TableColumn<Room, Void>, TableCell<Room, Void>>() {
             @Override
             public TableCell<Room, Void> call(final TableColumn<Room, Void> devicesVoidTableColumn) {
@@ -202,6 +248,7 @@ public class RoomsUIController implements Initializable {
                                 }
                             });
                             setGraphic(btn);
+                            setAlignment(Pos.CENTER);
                         }
                     }
                 };
@@ -214,84 +261,119 @@ public class RoomsUIController implements Initializable {
     //Mở của sổ để thêm phòng
     @FXML
     public void openAddWindow() {
-        addAndEditWindow.setVisible(true);
+        mainWindow.setDisable(true);
+        addWindow.setVisible(true);
         BoxBlur blur = new BoxBlur(5, 5, 3);
         mainWindow.setEffect(blur);
-        addButtons.setVisible(true);
-        editButtons.setVisible(false);
-        numberTextField.setText(null);
-        nameTextField.setText(null);
+        idTextField.setText(null);
+        sizeTextField.setText(null);
         moneyTextField.setText(null);
-        energyTextField.setText(null);
+        electricTextField.setText(null);
         waterTextField.setText(null);
-        wifiTextField.setText(null);
         extraTextField.setText(null);
-        totalTextField.setText(null);
         statusTextField.setText(null);
+        descriptionTextField.setText(null);
     }
 
     //Mở của sổ chỉnh sửa phòng
     @FXML
-    public void openEditWindow() {
-        addAndEditWindow.setVisible(true);
+    private void openEditWindow() {
+        mainWindow.setDisable(true);
+        editWindow.setVisible(true);
         BoxBlur blur = new BoxBlur(5, 5, 3);
         mainWindow.setEffect(blur);
-        addButtons.setVisible(false);
-        editButtons.setVisible(true);
-        numberTextField.setText(room.getNumber());
-        nameTextField.setText(room.getName());
-        moneyTextField.setText(String.valueOf(room.getMoney()));
-        energyTextField.setText(String.valueOf(room.getEnergy()));
-        waterTextField.setText(String.valueOf(room.getWater()));
-        wifiTextField.setText(String.valueOf(room.getWifi()));
-        extraTextField.setText(String.valueOf(room.getExtra()));
-        totalTextField.setText(String.valueOf(room.getTotal()));
-        statusTextField.setText(room.getStatus());
+        idEditTextField.setText(String.valueOf(room.getId()));
+        sizeEditTextField.setText(room.getSize());
+        statusEditTextField.setText(room.getStatus());
+        moneyEditTextField.setText(String.valueOf(room.getMoney()));
+        waterEditTextField.setText(String.valueOf(room.getWater()));
+        electricEditTextField.setText(String.valueOf(room.getElectric()));
+        extraEditTextField.setText(String.valueOf(room.getExtra()));
+        descriptionEditTextField.setText(room.getDescription());
     }
-
     //Đóng Popup window
     @FXML
     public void closePopup() {
-        addAndEditWindow.setVisible(false);
+        addWindow.setVisible(false);
+        editWindow.setVisible(false);
+        mainWindow.setDisable(false);
         mainWindow.setEffect(null);
     }
 
     //TODO Với các phần thêm, xóa, sửa thì phải cập nhật lên database
-    public void addDevice (ActionEvent event) {
+    public void addRoom (ActionEvent event) {
         Room newRoom = new Room();
-        newRoom.setNumber(numberTextField.getText());
-        newRoom.setName(nameTextField.getText());
+        newRoom.setId(Integer.parseInt(idTextField.getText()));
+        newRoom.setSize(sizeTextField.getText());
         newRoom.setMoney(Integer.parseInt(moneyTextField.getText()));
-        newRoom.setEnergy(Integer.parseInt(energyTextField.getText()));
+        newRoom.setElectric(Integer.parseInt(electricTextField.getText()));
         newRoom.setWater(Integer.parseInt(waterTextField.getText()));
-        newRoom.setWifi(Integer.parseInt(wifiTextField.getText()));
-        newRoom.setExtra(Integer.parseInt(extraTextField.getText()));
-        newRoom.setTotal(Integer.parseInt(totalTextField.getText()));
         newRoom.setStatus(statusTextField.getText());
+        newRoom.setExtra(Integer.parseInt(extraTextField.getText()));
+        newRoom.setDescription(descriptionTextField.getText());
         allRoomList.add(newRoom);
+        //newRoom.addRoom();
         closePopup();
     }
 
-    public void deleteDevice(ActionEvent event) {
+    public void deleteRoom(ActionEvent event) {
         allRoomList.remove(room);
+        //room.deleteRoom();
         closePopup();
     }
 
     //Lưu lại thay đổi thiết bị
+    @FXML
     public void applyChanges (ActionEvent event) {
         Room updateRoom = new Room();
-        updateRoom.setNumber(numberTextField.getText());
-        updateRoom.setName(nameTextField.getText());
-        updateRoom.setMoney(Integer.parseInt(moneyTextField.getText()));
-        updateRoom.setEnergy(Integer.parseInt(energyTextField.getText()));
-        updateRoom.setWater(Integer.parseInt(waterTextField.getText()));
-        updateRoom.setWifi(Integer.parseInt(wifiTextField.getText()));
-        updateRoom.setExtra(Integer.parseInt(extraTextField.getText()));
-        updateRoom.setTotal(Integer.parseInt(totalTextField.getText()));
-        updateRoom.setStatus(statusTextField.getText());
-        int i = 0;
-        if (allRoomList.get(i).equals(room))
-            allRoomList.set(i, updateRoom);
+        updateRoom.setId(Integer.parseInt(idEditTextField.getText()));
+        updateRoom.setSize(sizeEditTextField.getText());
+        updateRoom.setMoney(Integer.parseInt(moneyEditTextField.getText()));
+        updateRoom.setElectric(Integer.parseInt(electricEditTextField.getText()));
+        updateRoom.setWater(Integer.parseInt(waterEditTextField.getText()));
+        updateRoom.setDescription(descriptionEditTextField.getText());
+        updateRoom.setExtra(Integer.parseInt(extraEditTextField.getText()));
+        updateRoom.setStatus(statusEditTextField.getText());
+        for (int i = 0; i < allRoomList.size(); i++) {
+            if (allRoomList.get(i).equals(room)) {
+                allRoomList.set(i, updateRoom);
+                //updateDevice.updateDevice();
+            }
+        }
         closePopup();
     }
+    // Button chuyển sang bảng All Rooms
+    @FXML
+    private void switchAllRoomTable (ActionEvent event) {
+        if (allRoomsTable.isVisible()) {
+        }
+        else {
+            allRoomsTable.setVisible(true);
+            usedRoomsTable.setVisible(false);
+            availableRoomsTable.setVisible(false);
+        }
+    }
+    // Button chuyển sang bảng Used Rooms
+    @FXML
+    private void switchUsedRoomTable (ActionEvent event) {
+        if (usedRoomsTable.isVisible()) {
+        }
+        else {
+            allRoomsTable.setVisible(false);
+            usedRoomsTable.setVisible(true);
+            availableRoomsTable.setVisible(false);
+        }
+    }
+    // Button chuyển sang bảng Available Rooms
+    @FXML
+    private void switchAvailableRoomTable (ActionEvent event) {
+        if (availableRoomsTable.isVisible()) {
+        }
+        else {
+            allRoomsTable.setVisible(false);
+            usedRoomsTable.setVisible(false);
+            availableRoomsTable.setVisible(true);
+        }
+    }
+
 }

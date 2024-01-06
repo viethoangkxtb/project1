@@ -137,24 +137,167 @@
                               <Font size="30.0" />
                            </font>
                         </Text>
-                        <TableView fx:id="allRoomsTable" layoutX="14.0" layoutY="67.0" prefHeight="615.0" prefWidth="682.0">
+                        <TableView fx:id="allRoomsTable" layoutX="6.0" layoutY="139.0" prefHeight="543.0" prefWidth="690.0" AnchorPane.bottomAnchor="42.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="182.0">
                            <columns>
-                              <TableColumn fx:id="numberColumn" prefWidth="58.40003967285156" text="Number" />
-                              <TableColumn fx:id="nameColumn" prefWidth="145.60003662109375" text="Name" />
-                              <TableColumn fx:id="moneyColumn" minWidth="0.0" prefWidth="69.5999755859375" text="Money" />
-                              <TableColumn fx:id="energyColumn" prefWidth="65.60003662109375" text="Energy" />
-                              <TableColumn fx:id="waterColumn" minWidth="0.0" prefWidth="66.39996337890625" text="Water" />
-                              <TableColumn fx:id="wifiColumn" prefWidth="51.20001220703125" text="Wifi" />
-                              <TableColumn fx:id="extraColumn" prefWidth="54.39990234375" text="Extra" />
-                              <TableColumn fx:id="totalColumn" minWidth="0.0" prefWidth="60.800048828125" text="Total" />
-                              <TableColumn fx:id="statusColumn" prefWidth="56.7999267578125" text="Status" />
-                              <TableColumn fx:id="editColumn" prefWidth="48.800048828125" />
+                              <TableColumn fx:id="idColumn" prefWidth="60.0" text="Number" />
+                              <TableColumn fx:id="sizeColumn" prefWidth="150.0" text="Size" />
+                              <TableColumn fx:id="moneyColumn" minWidth="0.0" text="Money" />
+                              <TableColumn fx:id="electricColumn" text="Electric" />
+                              <TableColumn fx:id="waterColumn" minWidth="0.0" text="Water" />
+                              <TableColumn fx:id="extraColumn" text="Extra" />
+                              <TableColumn fx:id="statusColumn" text="Status" />
+                              <TableColumn fx:id="descriptionColumn" minWidth="0.0" prefWidth="100.0" text="Description" />
+                              <TableColumn fx:id="editColumn" prefWidth="50.0" text="All" />
                            </columns>
+                           <columnResizePolicy>
+                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                           </columnResizePolicy>
                         </TableView>
-                        <Button layoutX="762.0" layoutY="174.0" mnemonicParsing="false" onAction="#openAddWindow" text="Add New Room" />
+                        <Button layoutX="74.0" layoutY="72.0" mnemonicParsing="false" onAction="#openAddWindow" text="Add New Room" />
+                        <Button layoutX="229.0" layoutY="72.0" mnemonicParsing="false" onAction="#switchAllRoomTable" text="All Rooms" />
+                        <Button layoutX="521.0" layoutY="72.0" mnemonicParsing="false" onAction="#switchAvailableRoomTable" text="Available Rooms" />
+                        <Button layoutX="386.0" layoutY="72.0" mnemonicParsing="false" onAction="#switchUsedRoomTable" text="Used Rooms" />
+                        <TableView fx:id="usedRoomsTable" layoutX="7.0" layoutY="137.0" prefHeight="543.0" prefWidth="690.0" visible="false" AnchorPane.bottomAnchor="42.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="182.0">
+                           <columns>
+                              <TableColumn fx:id="idUsedColumn" prefWidth="60.0" text="Number" />
+                              <TableColumn fx:id="sizeUsedColumn" prefWidth="150.0" text="Size" />
+                              <TableColumn fx:id="moneyUsedColumn" minWidth="0.0" text="Money" />
+                              <TableColumn fx:id="electricUsedColumn" text="Electric" />
+                              <TableColumn fx:id="waterUsedColumn" minWidth="0.0" text="Water" />
+                              <TableColumn fx:id="extraUsedColumn" text="Extra" />
+                              <TableColumn fx:id="statusUsedColumn" text="Status" />
+                              <TableColumn fx:id="descriptionUsedColumn" minWidth="0.0" prefWidth="100.0" text="Description" />
+                              <TableColumn fx:id="editUsedColumn" prefWidth="50.0" text="Used" />
+                           </columns>
+                           <columnResizePolicy>
+                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                           </columnResizePolicy>
+                        </TableView>
+                        <TableView fx:id="availableRoomsTable" layoutX="4.0" layoutY="137.0" prefHeight="543.0" prefWidth="690.0" visible="false" AnchorPane.bottomAnchor="42.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="182.0">
+                           <columns>
+                              <TableColumn fx:id="idAvailabelColumn" prefWidth="60.0" text="Number" />
+                              <TableColumn fx:id="sizeAvailabelColumn" prefWidth="150.0" text="Size" />
+                              <TableColumn fx:id="moneyAvailabelColumn" minWidth="0.0" text="Money" />
+                              <TableColumn fx:id="electricAvailabelColumn" text="Electric" />
+                              <TableColumn fx:id="waterAvailabelColumn" minWidth="0.0" text="Water" />
+                              <TableColumn fx:id="extraAvailabelColumn" text="Extra" />
+                              <TableColumn fx:id="statusAvailabelColumn" text="Status" />
+                              <TableColumn fx:id="descriptionAvailabelColumn" minWidth="0.0" prefWidth="100.0" text="Description" />
+                              <TableColumn fx:id="editAvailableColumn" prefWidth="50.0" text="Available" />
+                           </columns>
+                           <columnResizePolicy>
+                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                           </columnResizePolicy>
+                        </TableView>
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="addAndEditWindow" prefHeight="655.0" prefWidth="717.0" visible="false">
+                  <AnchorPane fx:id="addWindow" prefHeight="655.0" prefWidth="717.0" visible="false">
+                     <children>
+                        <VBox layoutX="113.0" layoutY="133.0" prefHeight="346.0" prefWidth="250.0">
+                           <children>
+                              <HBox prefHeight="32.0" prefWidth="250.0">
+                                 <children>
+                                    <Label prefWidth="44.0" text="Number" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="31.0" prefWidth="250.0">
+                                 <children>
+                                    <Label text="Size" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="28.0" prefWidth="250.0">
+                                 <children>
+                                    <Label text="Money" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="30.0" prefWidth="250.0">
+                                 <children>
+                                    <Label text="Electric" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="32.0" prefWidth="250.0">
+                                 <children>
+                                    <Label text="Water" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="30.0" prefWidth="200.0">
+                                 <children>
+                                    <Label text="Extra" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="28.0" prefWidth="200.0">
+                                 <children>
+                                    <Label text="Status" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="28.0" prefWidth="200.0">
+                                 <children>
+                                    <Label text="Description" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="37.0" prefWidth="250.0">
+                                 <children>
+                                    <HBox prefHeight="38.0" prefWidth="66.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#addRoom" text="Add" />
+                                       </children>
+                                    </HBox>
+                                    <HBox prefHeight="100.0" prefWidth="200.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#closePopup" text="Cancel" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox layoutX="181.0" layoutY="129.0" prefHeight="246.0" prefWidth="341.0">
+                           <children>
+                              <HBox prefHeight="30.0" prefWidth="219.0">
+                                 <children>
+                                    <TextField fx:id="idTextField" prefHeight="12.0" prefWidth="150.0" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="30.0" prefWidth="219.0">
+                                 <children>
+                                    <TextField fx:id="sizeTextField" prefHeight="13.0" prefWidth="150.0" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="30.0" prefWidth="219.0">
+                                 <children>
+                                    <TextField fx:id="moneyTextField" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="30.0" prefWidth="219.0">
+                                 <children>
+                                    <TextField fx:id="electricTextField" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="30.0" prefWidth="219.0">
+                                 <children>
+                                    <TextField fx:id="waterTextField" prefHeight="14.0" prefWidth="150.0" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="30.0" prefWidth="219.0">
+                                 <children>
+                                    <TextField fx:id="extraTextField" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="30.0" prefWidth="219.0">
+                                 <children>
+                                    <TextField fx:id="statusTextField" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="30.0" prefWidth="219.0">
+                                 <children>
+                                    <TextField fx:id="descriptionTextField" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane fx:id="editWindow" prefHeight="655.0" prefWidth="717.0" visible="false">
                      <children>
                         <VBox layoutX="113.0" layoutY="133.0" prefHeight="346.0" prefWidth="250.0">
                            <children>
@@ -165,7 +308,7 @@
                               </HBox>
                               <HBox prefHeight="26.0" prefWidth="200.0">
                                  <children>
-                                    <Label text="Name" />
+                                    <Label text="Size" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="29.0" prefWidth="200.0">
@@ -175,7 +318,7 @@
                               </HBox>
                               <HBox prefHeight="27.0" prefWidth="200.0">
                                  <children>
-                                    <Label text="Energy" />
+                                    <Label text="Electric" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="28.0" prefWidth="200.0">
@@ -185,88 +328,68 @@
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="200.0">
                                  <children>
-                                    <Label text="Wifi" />
-                                 </children>
-                              </HBox>
-                              <HBox prefHeight="28.0" prefWidth="200.0">
-                                 <children>
                                     <Label text="Extra" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="28.0" prefWidth="200.0">
                                  <children>
-                                    <Label text="Total" />
-                                 </children>
-                              </HBox>
-                              <HBox prefHeight="38.0" prefWidth="200.0">
-                                 <children>
                                     <Label text="Status" />
                                  </children>
                               </HBox>
-                              <AnchorPane prefHeight="25.6" prefWidth="200.0">
+                              <HBox prefHeight="28.0" prefWidth="200.0">
                                  <children>
-                                    <HBox fx:id="editButtons" style="-fx-view-order: 0;" visible="false">
-                                       <children>
-                                          <Button mnemonicParsing="false" onAction="#applyChanges" text="Apply" HBox.hgrow="ALWAYS" />
-                                          <Button mnemonicParsing="false" onAction="#deleteDevice" text="Delete" HBox.hgrow="ALWAYS" />
-                                          <Button mnemonicParsing="false" onAction="#closePopup" text="Cancel" HBox.hgrow="ALWAYS" />
-                                       </children>
-                                    </HBox>
-                                    <HBox fx:id="addButtons" prefHeight="25.6" prefWidth="200.0">
-                                       <children>
-                                          <Button mnemonicParsing="false" onAction="#addDevice" text="Add" />
-                                          <Button mnemonicParsing="false" onAction="#closePopup" text="Cancel" />
-                                       </children>
-                                    </HBox>
+                                    <Label text="Description" />
                                  </children>
-                              </AnchorPane>
+                              </HBox>
+                              <HBox fx:id="editButtons1" spacing="30.0">
+                                 <children>
+                                    <Button mnemonicParsing="false" onAction="#applyChanges" text="Apply" HBox.hgrow="ALWAYS" />
+                                    <Button mnemonicParsing="false" onAction="#deleteRoom" text="Delete" HBox.hgrow="ALWAYS" />
+                                    <Button mnemonicParsing="false" onAction="#closePopup" text="Cancel" HBox.hgrow="ALWAYS" />
+                                 </children>
+                              </HBox>
                            </children>
                         </VBox>
-                        <VBox layoutX="166.0" layoutY="129.0" prefHeight="246.0" prefWidth="356.0">
+                        <VBox layoutX="181.0" layoutY="129.0" prefHeight="226.0" prefWidth="342.0">
                            <children>
                               <HBox prefHeight="30.0" prefWidth="219.0">
                                  <children>
-                                    <TextField fx:id="numberTextField" prefHeight="12.0" prefWidth="150.0" />
+                                    <TextField fx:id="idEditTextField" prefHeight="12.0" prefWidth="150.0" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="219.0">
                                  <children>
-                                    <TextField fx:id="nameTextField" prefHeight="13.0" prefWidth="150.0" />
+                                    <TextField fx:id="sizeEditTextField" prefHeight="13.0" prefWidth="150.0" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="219.0">
                                  <children>
-                                    <TextField fx:id="moneyTextField" />
+                                    <TextField fx:id="moneyEditTextField" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="219.0">
                                  <children>
-                                    <TextField fx:id="energyTextField" />
+                                    <TextField fx:id="electricEditTextField" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="219.0">
                                  <children>
-                                    <TextField fx:id="waterTextField" prefHeight="14.0" prefWidth="150.0" />
+                                    <TextField fx:id="waterEditTextField" prefHeight="14.0" prefWidth="150.0" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="219.0">
                                  <children>
-                                    <TextField fx:id="wifiTextField" />
+                                    <TextField fx:id="extraEditTextField" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="219.0">
                                  <children>
-                                    <TextField fx:id="extraTextField" />
+                                    <TextField fx:id="statusEditTextField" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="219.0">
                                  <children>
-                                    <TextField fx:id="totalTextField" />
-                                 </children>
-                              </HBox>
-                              <HBox prefHeight="20.0" prefWidth="219.0">
-                                 <children>
-                                    <TextField fx:id="statusTextField" />
+                                    <TextField fx:id="descriptionEditTextField" />
                                  </children>
                               </HBox>
                            </children>
