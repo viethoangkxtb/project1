@@ -225,8 +225,13 @@
                               </HBox>
                            </children>
                         </VBox>
-                        <Button layoutX="246.0" layoutY="264.0" mnemonicParsing="false" onAction="#closePopup" text="Cancel" />
-                        <Button layoutX="180.0" layoutY="264.0" mnemonicParsing="false" onAction="#saveChanges" text="Save" />
+                        <HBox layoutX="119.0" layoutY="265.0" spacing="30.0">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#saveChanges" text="Save" />
+                              <Button mnemonicParsing="false" onAction="#deleteClient" text="Delete" />
+                              <Button mnemonicParsing="false" onAction="#closePopup" text="Cancel" />
+                           </children>
+                        </HBox>
                      </children>
                   </AnchorPane>
                </children>

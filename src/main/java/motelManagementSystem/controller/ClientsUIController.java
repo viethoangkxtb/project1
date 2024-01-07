@@ -20,10 +20,7 @@ import motelManagementSystem.classes.Client;
 
 import java.io.IOException;
 import java.net.URL;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -218,6 +215,15 @@ public class ClientsUIController implements Initializable {
         newClient.setAddress(addressAddTextField.getText());
         clientList.add(newClient);
         newClient.addClient();
+
+        DatabaseConnection catConn = new DatabaseConnection();
+        Connection connectDB = catConn.getConnection();
+
+        String updateQuery = "UPDATE Room SET Status = 'Used' WHERE ID = " + newClient.getRoomID() + "";
+
+        Statement statement = connectDB.createStatement();
+        statement.executeUpdate(updateQuery);
+
         addFrame(newClient);
         closePopup();
     }
@@ -244,6 +250,33 @@ public class ClientsUIController implements Initializable {
                 break;
             }
         }
+
+        closePopup();
+    }
+
+    @FXML
+    public void deleteClient() throws SQLException {
+        client.deleteClient();
+        for (int i = 0; i < clientList.size(); i++) {
+            if (clientList.get(i).equals(client)) {
+                clientList.remove(client);
+
+                // Có vấn đề
+                tripleFrameList.get(i / 3).getChildren().remove(i % 3);
+                frameList.remove(i);
+
+                break;
+            }
+        }
+
+        DatabaseConnection catConn = new DatabaseConnection();
+        Connection connectDB = catConn.getConnection();
+
+        String updateQuery = "UPDATE Room SET Status = 'Available' WHERE ID = " + client.getRoomID() + "";
+
+        Statement statement = connectDB.createStatement();
+        statement.executeUpdate(updateQuery);
+
         closePopup();
     }
 }
