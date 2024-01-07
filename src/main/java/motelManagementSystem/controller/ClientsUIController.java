@@ -1,3 +1,4 @@
+
 package motelManagementSystem.controller;
 
 import javafx.collections.FXCollections;
@@ -15,10 +16,14 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Paint;
 import javafx.scene.text.Font;
 import motelManagementSystem.App;
+import motelManagementSystem.DatabaseConnection;
 import motelManagementSystem.classes.Client;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +41,19 @@ public class ClientsUIController implements Initializable {
     @FXML
     private AnchorPane mainWindow;
     @FXML
+    private AnchorPane editWindow;
+    @FXML
+    private TextField nameTextField;
+    @FXML
+    private TextField roomIDTextField;
+    @FXML
+    private TextField CCCDTextField;
+    @FXML
+    private TextField phoneTextField;
+    @FXML
+    private TextField addressTextField;
+
+    @FXML
     private AnchorPane addWindow;
     @FXML
     private TextField nameAddTextField;
@@ -46,7 +64,7 @@ public class ClientsUIController implements Initializable {
     @FXML
     private TextField addressAddTextField;
     @FXML
-    private TextField roomIDTextField;
+    private TextField roomIDAddTextField;
 
     @FXML
     public void switchToHome() throws IOException {
@@ -74,14 +92,14 @@ public class ClientsUIController implements Initializable {
         clientList = FXCollections.observableArrayList();
         roomList = FXCollections.observableArrayList();
 
-        //getDataList();
+        getDataList();
 
         for (int i = 0; i < clientList.size(); i++) {
             addFrame(clientList.get(i), roomList.get(i));
         }
     }
 
-    /*private void getDataList() {
+    private void getDataList() {
         DatabaseConnection catConn = new DatabaseConnection();
         Connection connectDB = catConn.getConnection();
 
@@ -94,16 +112,16 @@ public class ClientsUIController implements Initializable {
                 Client newClient = new Client();
                 newClient.setClientID(rs.getInt("ClientID"));
                 newClient.setName(rs.getNString("Name"));
-                newClient.setEmail(rs.getString("Email"));
-                newClient.setPhoneNumber(rs.getString("PhoneNumber"));
-                newClient.setDepartment(rs.getNString("Department"));
+                newClient.setCCCD(rs.getString("CCCD"));
+                newClient.setPhone(rs.getString("Phone"));
+                newClient.setAddress(rs.getNString("Address"));
                 clientList.add(newClient);
             }
         } catch (Exception e) {
             e.printStackTrace();
             e.getCause();
         }
-    }*/
+    }
 
     private void addFrame(Client client, String room) {
         int i = frameList.size();
@@ -147,7 +165,7 @@ public class ClientsUIController implements Initializable {
         btn.setOnAction(e -> {
             this.client = client;
             this.room = room;
-            //openEditWindow();
+            openEditWindow();
         });
 
         pane.getChildren().addAll(nameLabel, roomLabel, btn);
@@ -172,13 +190,25 @@ public class ClientsUIController implements Initializable {
         cccdAddTextField.setText(null);
         phoneAddTextField.setText(null);
         addressAddTextField.setText(null);
-        roomIDTextField.setText(null);
+        roomIDAddTextField.setText(null);
     }
 
     @FXML
+    private void openEditWindow() {
+        mainWindow.setDisable(true);
+        editWindow.setVisible(true);
+        BoxBlur blur = new BoxBlur(5, 5, 3);
+        mainWindow.setEffect(blur);
+        nameTextField.setText(client.getName());
+        //roomIDTextField.setText(room.get);
+        CCCDTextField.setText(client.getCCCD());
+        phoneTextField.setText(client.getPhone());
+        addressTextField.setText(client.getAddress());
+    }
+    @FXML
     private void closePopup() {
         addWindow.setVisible(false);
-        //editWindow.setVisible(false);
+        editWindow.setVisible(false);
         mainWindow.setDisable(false);
         mainWindow.setEffect(null);
     }
@@ -186,15 +216,40 @@ public class ClientsUIController implements Initializable {
     @FXML
     private void addClient() throws SQLException {
         Client newClient = new Client();
-        String roomID = roomIDTextField.getText();
+        String roomID = roomIDAddTextField.getText();
         newClient.setName(nameAddTextField.getText());
         newClient.setCCCD(cccdAddTextField.getText());
         newClient.setPhone(phoneAddTextField.getText());
         newClient.setAddress(addressAddTextField.getText());
         clientList.add(newClient);
         roomList.add(roomID);
-        //newClient.addClient();
+        newClient.addClient();
         addFrame(newClient, roomID);
+        closePopup();
+    }
+    @FXML
+    private void saveChanges() throws SQLException {
+        Client updateClient = new Client();
+        updateClient.setClientID(client.getClientID());
+        //roomID
+        updateClient.setName(nameTextField.getText());
+        updateClient.setCCCD(CCCDTextField.getText());
+        updateClient.setPhone(phoneTextField.getText());
+        updateClient.setAddress(addressTextField.getText());
+
+        for (int i = 0; i < clientList.size(); i++) {
+            if (clientList.get(i).equals(client)) {
+                clientList.set(i, updateClient);
+                updateClient.updateClient();
+
+                // Có vấn đề
+                AnchorPane pane = createPane(updateClient, room);
+                tripleFrameList.get(i / 3).getChildren().set(i % 3, pane);
+                frameList.set(i, pane);
+
+                break;
+            }
+        }
         closePopup();
     }
 }

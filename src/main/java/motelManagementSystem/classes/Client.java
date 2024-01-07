@@ -1,5 +1,11 @@
 package motelManagementSystem.classes;
 
+import motelManagementSystem.DatabaseConnection;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Statement;
+
 public class Client {
     private int clientID;
     private String name;
@@ -63,5 +69,56 @@ public class Client {
 
     public void setAddress(String address) {
         this.address = address;
+    }
+
+
+
+    public void addClient() {
+        DatabaseConnection catConn = new DatabaseConnection();
+        Connection connectDB = catConn.getConnection();
+
+        String insertQuery = "INSERT INTO Client(Name, CCCD, Phone, Address) VALUES " +
+                "(N'" + name + "', '" + CCCD + "', N'" + phone + "', '" + address + "')";
+
+        try {
+            Statement statement = connectDB.createStatement();
+            statement.executeUpdate(insertQuery);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            e.getCause();
+        }
+    }
+
+    public void deleteClient() {
+        DatabaseConnection catConn = new DatabaseConnection();
+        Connection connectDB = catConn.getConnection();
+
+        String deleteQuery = "DELETE FROM Client WHERE ClientID = '" + clientID + "'";
+
+        try {
+            Statement statement = connectDB.createStatement();
+            statement.executeUpdate(deleteQuery);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            e.getCause();
+        }
+    }
+
+    public void updateClient() {
+        DatabaseConnection catConn = new DatabaseConnection();
+        Connection connectDB = catConn.getConnection();
+
+        String updateQuery = "UPDATE Client SET Name = N'" + name + "', CCCD = '" + CCCD + "', " +
+                "Address = N'" + address + "', Phone = '" + phone + "' WHERE ClientID = " + clientID;
+        try {
+            Statement statement = connectDB.createStatement();
+            statement.executeUpdate(updateQuery);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            e.getCause();
+        }
     }
 }
