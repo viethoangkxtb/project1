@@ -1,5 +1,11 @@
 package motelManagementSystem.classes;
 
+import motelManagementSystem.DatabaseConnection;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Statement;
+
 public class Room {
     private int id;
     private String size;
@@ -8,13 +14,12 @@ public class Room {
     private int electric;
     private int water;
     private int extra;
-    private int total;
     private String description;
 
     public Room() {
     }
 
-    public Room(int id, String size, String status, int money, int electric, int water, int extra, int total, String description) {
+    public Room(int id, String size, String status, int money, int electric, int water, int extra, String description) {
         this.id = id;
         this.size = size;
         this.status = status;
@@ -22,7 +27,6 @@ public class Room {
         this.electric = electric;
         this.water = water;
         this.extra = extra;
-        this.total = total;
         this.description = description;
     }
 
@@ -90,11 +94,60 @@ public class Room {
         this.extra = extra;
     }
 
-    public int getTotal() {
-        return total;
+    public void addRoom() throws SQLException {
+        DatabaseConnection catConn = new DatabaseConnection();
+        Connection connectDB = catConn.getConnection();
+
+        String insertQuery = "INSERT INTO Room(ID, Size, Status, Money, Electric, Water, Extra, Description) VALUES " +
+                "(" + id + ", '" + size + "', '" + status + "', " + money + ", " + electric + ", " + water + ", " + extra + ", N'" + description + "')";
+
+        try {
+            Statement statement = connectDB.createStatement();
+            statement.executeUpdate(insertQuery);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            e.getCause();
+        }
     }
 
-    public void setTotal(int total) {
-        this.total = total;
+    public void deleteRoom() throws SQLException {
+        DatabaseConnection catConn = new DatabaseConnection();
+        Connection connectDB = catConn.getConnection();
+
+        String deleteQuery = "DELETE FROM Room WHERE ID = '" + id + "'";
+
+        try {
+            Statement statement = connectDB.createStatement();
+            statement.executeUpdate(deleteQuery);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            e.getCause();
+        }
+    }
+
+    public void updateRoom() {
+        DatabaseConnection catConn = new DatabaseConnection();
+        Connection connectDB = catConn.getConnection();
+
+        String updateQuery = "UPDATE Room \n" +
+                "SET Size = '" + size + "', \n" +
+                "    Status = '" + status + "', \n" +
+                "    Money = " + money + ", \n" +
+                "    Electric = " + electric + ", \n" +
+                "    Water = " + water + ", \n" +
+                "    Extra = " + extra + ", \n" +
+                "    Description = '" + description + "'\n" +
+                "WHERE ID = " + id + ";";
+
+        try {
+            Statement statement = connectDB.createStatement();
+            statement.executeUpdate(updateQuery);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            e.getCause();
+        }
     }
 }

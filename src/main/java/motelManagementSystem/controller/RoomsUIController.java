@@ -21,6 +21,7 @@ import java.net.URL;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 public class RoomsUIController implements Initializable {
@@ -31,10 +32,6 @@ public class RoomsUIController implements Initializable {
     private AnchorPane editWindow;
     @FXML
     private AnchorPane addWindow;
-    @FXML
-    private HBox addButtons;
-    @FXML
-    private HBox editButtons;
     @FXML
     private TableView<Room> allRoomsTable;
     @FXML
@@ -166,7 +163,7 @@ public class RoomsUIController implements Initializable {
         availableRoomList = FXCollections.observableArrayList();
         statusComboBox.setItems(list);
         statusEditComboBox.setItems(list);
-        //getDataList();
+        getDataList();
 
         idColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("id"));
         //nameColumn.setCellValueFactory(new PropertyValueFactory<Room, String>("name"));
@@ -308,7 +305,7 @@ public class RoomsUIController implements Initializable {
     }
 
     //TODO Với các phần thêm, xóa, sửa thì phải cập nhật lên database
-    public void addRoom (ActionEvent event) {
+    public void addRoom (ActionEvent event) throws SQLException {
         Room newRoom = new Room();
         newRoom.setId(Integer.parseInt(idTextField.getText()));
         newRoom.setSize(sizeTextField.getText());
@@ -319,13 +316,13 @@ public class RoomsUIController implements Initializable {
         newRoom.setExtra(Integer.parseInt(extraTextField.getText()));
         newRoom.setDescription(descriptionTextField.getText());
         allRoomList.add(newRoom);
-        //newRoom.addRoom();
+        newRoom.addRoom();
         closePopup();
     }
 
-    public void deleteRoom(ActionEvent event) {
+    public void deleteRoom(ActionEvent event) throws SQLException {
         allRoomList.remove(room);
-        //room.deleteRoom();
+        room.deleteRoom();
         closePopup();
     }
 
@@ -344,7 +341,7 @@ public class RoomsUIController implements Initializable {
         for (int i = 0; i < allRoomList.size(); i++) {
             if (allRoomList.get(i).equals(room)) {
                 allRoomList.set(i, updateRoom);
-                //updateRoom.updateRoom();
+                updateRoom.updateRoom();
             }
         }
         closePopup();
