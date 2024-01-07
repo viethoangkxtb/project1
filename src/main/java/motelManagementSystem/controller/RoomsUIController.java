@@ -223,6 +223,12 @@ public class RoomsUIController implements Initializable {
                 newRoom.setExtra(rs.getInt("Extra"));
                 newRoom.setDescription(rs.getNString("Description"));
                 allRoomList.add(newRoom);
+                if (newRoom.getStatus().equals("Available")) {
+                    availableRoomList.add(newRoom);
+                }
+                else {
+                    usedRoomList.add(newRoom);
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -316,12 +322,20 @@ public class RoomsUIController implements Initializable {
         newRoom.setExtra(Integer.parseInt(extraTextField.getText()));
         newRoom.setDescription(descriptionTextField.getText());
         allRoomList.add(newRoom);
+        if (statusComboBox.getValue().equals("Available")) {
+            availableRoomList.add(newRoom);
+        }
+        else {
+            usedRoomList.add(newRoom);
+        }
         newRoom.addRoom();
         closePopup();
     }
 
     public void deleteRoom(ActionEvent event) throws SQLException {
         allRoomList.remove(room);
+        usedRoomList.remove(room);
+        availableRoomList.remove(room);
         room.deleteRoom();
         closePopup();
     }
@@ -342,6 +356,32 @@ public class RoomsUIController implements Initializable {
             if (allRoomList.get(i).equals(room)) {
                 allRoomList.set(i, updateRoom);
                 updateRoom.updateRoom();
+            }
+        }
+        if (updateRoom.getStatus().equals("Available")) {
+            boolean check = false;
+            for (int i = 0; i < availableRoomList.size(); i++) {
+                if (availableRoomList.get(i).equals(updateRoom)) {
+                    availableRoomList.set(i, updateRoom);
+                    check = true;
+                }
+            }
+            if (!check) {
+                usedRoomList.remove(updateRoom);
+                availableRoomList.add(updateRoom);
+            }
+        }
+        else {
+            boolean check = false;
+            for (int i = 0; i < usedRoomList.size(); i++) {
+                if (usedRoomList.get(i).equals(updateRoom)) {
+                    usedRoomList.set(i, updateRoom);
+                    check = true;
+                }
+            }
+            if (!check) {
+                availableRoomList.remove(updateRoom);
+                usedRoomList.add(updateRoom);
             }
         }
         closePopup();
