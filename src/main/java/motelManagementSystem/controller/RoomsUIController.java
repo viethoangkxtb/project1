@@ -13,10 +13,14 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.util.Callback;
 import motelManagementSystem.App;
+import motelManagementSystem.DatabaseConnection;
 import motelManagementSystem.classes.Room;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.ResourceBundle;
 
 public class RoomsUIController implements Initializable {
@@ -143,7 +147,7 @@ public class RoomsUIController implements Initializable {
         App.setRoot("manageUI");
     }
     @FXML
-    public void switchToDevices() throws IOException {
+    public void switchToRooms() throws IOException {
         App.setRoot("roomsUI");
     }
     @FXML
@@ -202,38 +206,38 @@ public class RoomsUIController implements Initializable {
         addButtonToTable(editAvailableColumn);
     }
     // Lấy dữ liệu từ database
-//    private void getDataList() {
-//        DatabaseConnection catConn = new DatabaseConnection();
-//        Connection connectDB = catConn.getConnection();
-//
-//        String selectAllData ="SELECT * FROM Device";
-//        try {
-//            PreparedStatement statement = connectDB.prepareStatement(selectAllData);
-//            ResultSet rs = statement.executeQuery();
-//
-//            while (rs.next()) {
-//                Device newDevice = new Device();
-//                newDevice.setId(rs.getString("ID"));
-//                newDevice.setName(rs.getNString("Name"));
-//                newDevice.setAmount(rs.getInt("Amount"));
-//                newDevice.setUsable(rs.getInt("Usable"));
-//                newDevice.setBroken(rs.getInt("Broken"));
-//                newDevice.setDescription(rs.getNString("Description"));
-//                deviceList.add(newDevice);
-//                if (newDevice.getBroken() != 0)
-//                    brokenList.add(newDevice);
-//            }
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//            e.getCause();
-//        }
-//    }
+    private void getDataList() {
+        DatabaseConnection catConn = new DatabaseConnection();
+        Connection connectDB = catConn.getConnection();
+
+        String selectAllData ="SELECT * FROM Room";
+        try {
+            PreparedStatement statement = connectDB.prepareStatement(selectAllData);
+            ResultSet rs = statement.executeQuery();
+
+            while (rs.next()) {
+                Room newRoom = new Room();
+                newRoom.setId(rs.getInt("ID"));
+                newRoom.setSize(rs.getString("Size"));
+                newRoom.setStatus(rs.getString("Status"));
+                newRoom.setMoney(rs.getInt("Money"));
+                newRoom.setElectric(rs.getInt("Electric"));
+                newRoom.setWater(rs.getInt("Water"));
+                newRoom.setExtra(rs.getInt("Extra"));
+                newRoom.setDescription(rs.getNString("Description"));
+                allRoomList.add(newRoom);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            e.getCause();
+        }
+    }
 
     //Thêm các nút edit vào các hàng
     private void addButtonToTable(TableColumn<Room, Void> editColumn) {
         Callback<TableColumn<Room, Void>, TableCell<Room, Void>> cellFactory = new Callback<TableColumn<Room, Void>, TableCell<Room, Void>>() {
             @Override
-            public TableCell<Room, Void> call(final TableColumn<Room, Void> devicesVoidTableColumn) {
+            public TableCell<Room, Void> call(final TableColumn<Room, Void> roomsVoidTableColumn) {
                 final TableCell<Room, Void> cell= new TableCell<Room, Void>() {
                     final Button btn = new Button("Edit");
                     @Override
@@ -340,7 +344,7 @@ public class RoomsUIController implements Initializable {
         for (int i = 0; i < allRoomList.size(); i++) {
             if (allRoomList.get(i).equals(room)) {
                 allRoomList.set(i, updateRoom);
-                //updateDevice.updateDevice();
+                //updateRoom.updateRoom();
             }
         }
         closePopup();
