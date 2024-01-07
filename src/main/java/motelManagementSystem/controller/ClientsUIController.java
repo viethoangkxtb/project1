@@ -142,8 +142,8 @@ public class ClientsUIController implements Initializable {
         Button btn = new Button("Edit Client Profile");
         btn.setPrefSize(194.4, 30.4);
         btn.setFont(Font.font(14));
-        btn.setTextFill(Paint.valueOf("white"));
-        btn.setStyle("-fx-background-color: #4CAF50;-fx-background-radius: 10; -fx-border-radius: 10;");
+        btn.setTextFill(Paint.valueOf("black"));
+        btn.setStyle("-fx-background-color: #CCCCCC;-fx-background-radius: 10; -fx-border-radius: 10;");
         btn.setOnAction(e -> {
             this.client = client;
             this.room = room;

@@ -19,7 +19,7 @@
                      <children>
                         <HBox prefHeight="26.0" prefWidth="200.0" spacing="10.0">
                            <children>
-                              <FontAwesomeIcon size="20" textAlignment="CENTER">
+                              <FontAwesomeIcon glyphName="HOME" size="20" textAlignment="CENTER" wrappingWidth="20.0">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
@@ -39,7 +39,7 @@
                         </HBox>
                         <HBox prefHeight="26.0" prefWidth="200.0" spacing="10.0">
                            <children>
-                              <FontAwesomeIcon size="20" textAlignment="CENTER">
+                              <FontAwesomeIcon glyphName="GEARS" size="20" textAlignment="CENTER" wrappingWidth="30.0">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
@@ -59,7 +59,7 @@
                         </HBox>
                         <HBox prefHeight="26.0" prefWidth="200.0" spacing="10.0">
                            <children>
-                              <FontAwesomeIcon size="20" textAlignment="CENTER">
+                              <FontAwesomeIcon glyphName="GITHUB_SQUARE" size="20" textAlignment="CENTER" wrappingWidth="30.0">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
@@ -79,7 +79,7 @@
                         </HBox>
                         <HBox prefHeight="26.0" prefWidth="200.0" spacing="10.0">
                            <children>
-                              <FontAwesomeIcon size="20" textAlignment="CENTER">
+                              <FontAwesomeIcon glyphName="USER" size="20" textAlignment="CENTER" wrappingWidth="30.0">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
@@ -99,7 +99,7 @@
                         </HBox>
                         <HBox layoutX="10.0" layoutY="101.0" prefHeight="26.0" prefWidth="200.0" spacing="10.0">
                            <children>
-                              <FontAwesomeIcon size="20" textAlignment="CENTER">
+                              <FontAwesomeIcon glyphName="MONEY" size="20" textAlignment="CENTER" wrappingWidth="30.0">
                                  <font>
                                     <Font size="20.0" />
                                  </font>

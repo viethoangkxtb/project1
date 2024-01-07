@@ -19,7 +19,7 @@
                      <children>
                         <HBox prefHeight="26.0" prefWidth="200.0" spacing="10.0">
                            <children>
-                              <FontAwesomeIcon size="20" textAlignment="CENTER">
+                              <FontAwesomeIcon glyphName="HOME" size="20" textAlignment="CENTER" wrappingWidth="20.0">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
@@ -37,86 +37,90 @@
                               <Insets left="30.0" />
                            </padding>
                         </HBox>
-                        <HBox prefHeight="26.0" prefWidth="200.0" spacing="10.0">
+                        <VBox>
                            <children>
-                              <FontAwesomeIcon size="20" textAlignment="CENTER">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                                 <HBox.margin>
-                                    <Insets top="5.0" />
-                                 </HBox.margin>
-                              </FontAwesomeIcon>
-                              <Label fx:id="manageButton" onMouseClicked="#switchToManage" prefHeight="30.0" prefWidth="203.0" text="Manage" textAlignment="CENTER">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </Label>
+                              <HBox prefHeight="26.0" prefWidth="200.0" spacing="10.0">
+                                 <children>
+                                    <FontAwesomeIcon glyphName="GEARS" size="20" textAlignment="CENTER" wrappingWidth="30.0">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets top="5.0" />
+                                       </HBox.margin>
+                                    </FontAwesomeIcon>
+                                    <Label fx:id="manageButton" onMouseClicked="#switchToManage" prefHeight="30.0" prefWidth="203.0" text="Manage" textAlignment="CENTER">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                                 <padding>
+                                    <Insets left="10.0" />
+                                 </padding>
+                              </HBox>
+                              <HBox prefHeight="26.0" prefWidth="200.0" spacing="10.0">
+                                 <children>
+                                    <FontAwesomeIcon glyphName="GITHUB_SQUARE" size="20" textAlignment="CENTER" wrappingWidth="30.0">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets top="5.0" />
+                                       </HBox.margin>
+                                    </FontAwesomeIcon>
+                                    <Label fx:id="devicesButton" onMouseClicked="#switchToRooms" prefHeight="30.0" prefWidth="203.0" text="Rooms" textAlignment="CENTER">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                                 <padding>
+                                    <Insets left="10.0" />
+                                 </padding>
+                              </HBox>
+                              <HBox prefHeight="26.0" prefWidth="200.0" spacing="10.0">
+                                 <children>
+                                    <FontAwesomeIcon glyphName="USER" size="20" text="" textAlignment="CENTER" wrappingWidth="30.0">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets top="5.0" />
+                                       </HBox.margin>
+                                    </FontAwesomeIcon>
+                                    <Label fx:id="clientsButton" onMouseClicked="#switchToClients" prefHeight="30.0" prefWidth="203.0" text="Clients" textAlignment="CENTER">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                                 <padding>
+                                    <Insets left="10.0" />
+                                 </padding>
+                              </HBox>
+                              <HBox prefHeight="26.0" prefWidth="200.0" spacing="10.0">
+                                 <children>
+                                    <FontAwesomeIcon glyphName="MONEY" size="20" textAlignment="CENTER" wrappingWidth="30.0">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets top="5.0" />
+                                       </HBox.margin>
+                                    </FontAwesomeIcon>
+                                    <Label fx:id="profileButton" onMouseClicked="#switchToProfile" prefHeight="30.0" prefWidth="203.0" text="Bills" textAlignment="CENTER">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                                 <padding>
+                                    <Insets left="10.0" />
+                                 </padding>
+                              </HBox>
                            </children>
-                           <padding>
-                              <Insets left="10.0" />
-                           </padding>
-                        </HBox>
-                        <HBox prefHeight="26.0" prefWidth="200.0" spacing="10.0">
-                           <children>
-                              <FontAwesomeIcon size="20" textAlignment="CENTER">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                                 <HBox.margin>
-                                    <Insets top="5.0" />
-                                 </HBox.margin>
-                              </FontAwesomeIcon>
-                              <Label fx:id="devicesButton" onMouseClicked="#switchToRooms" prefHeight="30.0" prefWidth="203.0" text="Rooms" textAlignment="CENTER">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                           <padding>
-                              <Insets left="10.0" />
-                           </padding>
-                        </HBox>
-                        <HBox prefHeight="26.0" prefWidth="200.0" spacing="10.0">
-                           <children>
-                              <FontAwesomeIcon size="20" textAlignment="CENTER">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                                 <HBox.margin>
-                                    <Insets top="5.0" />
-                                 </HBox.margin>
-                              </FontAwesomeIcon>
-                              <Label fx:id="clientsButton" onMouseClicked="#switchToClients" prefHeight="30.0" prefWidth="203.0" text="Clients" textAlignment="CENTER">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                           <padding>
-                              <Insets left="10.0" />
-                           </padding>
-                        </HBox>
-                        <HBox layoutX="10.0" layoutY="101.0" prefHeight="26.0" prefWidth="200.0" spacing="10.0">
-                           <children>
-                              <FontAwesomeIcon size="20" textAlignment="CENTER">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                                 <HBox.margin>
-                                    <Insets top="5.0" />
-                                 </HBox.margin>
-                              </FontAwesomeIcon>
-                              <Label fx:id="profileButton" onMouseClicked="#switchToProfile" prefHeight="30.0" prefWidth="203.0" text="Bills" textAlignment="CENTER">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                           <padding>
-                              <Insets left="10.0" />
-                           </padding>
-                        </HBox>
+                        </VBox>
                      </children>
                   </VBox>
                </children>

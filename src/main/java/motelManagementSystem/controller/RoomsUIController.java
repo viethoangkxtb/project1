@@ -108,7 +108,8 @@ public class RoomsUIController implements Initializable {
     @FXML
     private TextField descriptionTextField;
     @FXML
-    private TextField statusTextField;
+    private ComboBox<String> statusComboBox;
+    ObservableList<String> list = FXCollections.observableArrayList("Available", "Used");
     @FXML
     private TextField idEditTextField;
     @FXML
@@ -124,7 +125,7 @@ public class RoomsUIController implements Initializable {
     @FXML
     private TextField descriptionEditTextField;
     @FXML
-    private TextField statusEditTextField;
+    private ComboBox<String> statusEditComboBox;
     private ObservableList<Room> allRoomList;
     private ObservableList<Room> usedRoomList;
     private ObservableList<Room> availableRoomList;
@@ -159,6 +160,8 @@ public class RoomsUIController implements Initializable {
         allRoomList = FXCollections.observableArrayList();
         usedRoomList = FXCollections.observableArrayList();
         availableRoomList = FXCollections.observableArrayList();
+        statusComboBox.setItems(list);
+        statusEditComboBox.setItems(list);
         //getDataList();
 
         idColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("id"));
@@ -271,7 +274,7 @@ public class RoomsUIController implements Initializable {
         electricTextField.setText(null);
         waterTextField.setText(null);
         extraTextField.setText(null);
-        statusTextField.setText(null);
+        statusComboBox.setValue("Available");
         descriptionTextField.setText(null);
     }
 
@@ -284,7 +287,7 @@ public class RoomsUIController implements Initializable {
         mainWindow.setEffect(blur);
         idEditTextField.setText(String.valueOf(room.getId()));
         sizeEditTextField.setText(room.getSize());
-        statusEditTextField.setText(room.getStatus());
+        statusEditComboBox.setValue(room.getStatus());
         moneyEditTextField.setText(String.valueOf(room.getMoney()));
         waterEditTextField.setText(String.valueOf(room.getWater()));
         electricEditTextField.setText(String.valueOf(room.getElectric()));
@@ -308,7 +311,7 @@ public class RoomsUIController implements Initializable {
         newRoom.setMoney(Integer.parseInt(moneyTextField.getText()));
         newRoom.setElectric(Integer.parseInt(electricTextField.getText()));
         newRoom.setWater(Integer.parseInt(waterTextField.getText()));
-        newRoom.setStatus(statusTextField.getText());
+        newRoom.setStatus(statusComboBox.getValue());
         newRoom.setExtra(Integer.parseInt(extraTextField.getText()));
         newRoom.setDescription(descriptionTextField.getText());
         allRoomList.add(newRoom);
@@ -333,7 +336,7 @@ public class RoomsUIController implements Initializable {
         updateRoom.setWater(Integer.parseInt(waterEditTextField.getText()));
         updateRoom.setDescription(descriptionEditTextField.getText());
         updateRoom.setExtra(Integer.parseInt(extraEditTextField.getText()));
-        updateRoom.setStatus(statusEditTextField.getText());
+        updateRoom.setStatus(statusEditComboBox.getValue());
         for (int i = 0; i < allRoomList.size(); i++) {
             if (allRoomList.get(i).equals(room)) {
                 allRoomList.set(i, updateRoom);
