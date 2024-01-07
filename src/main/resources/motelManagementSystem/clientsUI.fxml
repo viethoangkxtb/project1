@@ -12,7 +12,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="motelManagementSystem.controller.ClientsUIController">
+<AnchorPane prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="motelManagementSystem.controller.ClientsUIController">
    <children>
       <HBox prefHeight="100.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -162,7 +162,7 @@
                               <HBox prefHeight="30.0" prefWidth="242.0">
                                  <children>
                                     <Label prefHeight="27.0" prefWidth="90.0" text="Room Number" />
-                                    <TextField fx:id="roomIDTextField" />
+                                    <TextField fx:id="roomIDAddTextField" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="242.0">
@@ -187,6 +187,46 @@
                         </VBox>
                         <Button layoutX="246.0" layoutY="264.0" mnemonicParsing="false" onAction="#closePopup" text="Cancel" />
                         <Button layoutX="180.0" layoutY="264.0" mnemonicParsing="false" onAction="#addClient" text="Save" />
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane fx:id="editWindow" layoutX="100.0" layoutY="101.0" prefHeight="352.0" prefWidth="384.0" style="-fx-view-order: 0;" visible="false" AnchorPane.bottomAnchor="100.0" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="100.0" AnchorPane.topAnchor="100.0">
+                     <children>
+                        <VBox fx:id="VBoxxxxx1" layoutX="100.0" layoutY="89.0">
+                           <children>
+                              <HBox prefHeight="30.0" prefWidth="242.0">
+                                 <children>
+                                    <Label prefHeight="27.0" prefWidth="90.0" text="Name" HBox.hgrow="NEVER" />
+                                    <TextField fx:id="nameTextField" prefWidth="150.0" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="30.0" prefWidth="242.0">
+                                 <children>
+                                    <Label prefHeight="27.0" prefWidth="90.0" text="Room Number" />
+                                    <TextField fx:id="roomIDTextField" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="30.0" prefWidth="242.0">
+                                 <children>
+                                    <Label prefHeight="27.0" prefWidth="90.0" text="CCCD" />
+                                    <TextField fx:id="CCCDTextField" />
+                                 </children>
+                              </HBox>
+                              <HBox layoutX="10.0" layoutY="10.0" prefHeight="30.0" prefWidth="242.0">
+                                 <children>
+                                    <Label prefHeight="27.0" prefWidth="90.0" text="Phone Number" />
+                                    <TextField fx:id="phoneTextField" />
+                                 </children>
+                              </HBox>
+                              <HBox layoutX="10.0" layoutY="87.0">
+                                 <children>
+                                    <Label prefHeight="27.0" prefWidth="90.0" text="Address" />
+                                    <TextField fx:id="addressTextField" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <Button layoutX="246.0" layoutY="264.0" mnemonicParsing="false" onAction="#closePopup" text="Cancel" />
+                        <Button layoutX="180.0" layoutY="264.0" mnemonicParsing="false" onAction="#saveChanges" text="Save" />
                      </children>
                   </AnchorPane>
                </children>
