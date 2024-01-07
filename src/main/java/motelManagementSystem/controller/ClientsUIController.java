@@ -1,4 +1,3 @@
-
 package motelManagementSystem.controller;
 
 import javafx.collections.FXCollections;
@@ -52,7 +51,6 @@ public class ClientsUIController implements Initializable {
     private TextField phoneTextField;
     @FXML
     private TextField addressTextField;
-
     @FXML
     private AnchorPane addWindow;
     @FXML
@@ -103,7 +101,7 @@ public class ClientsUIController implements Initializable {
         DatabaseConnection catConn = new DatabaseConnection();
         Connection connectDB = catConn.getConnection();
 
-        String selectAllData ="SELECT * FROM Client";
+        String selectAllData ="SELECT cl.*, c.RoomID FROM Client cl, Constract c WHERE cl.ClientID = c.ClientID";
         try {
             PreparedStatement statement = connectDB.prepareStatement(selectAllData);
             ResultSet rs = statement.executeQuery();
@@ -112,10 +110,12 @@ public class ClientsUIController implements Initializable {
                 Client newClient = new Client();
                 newClient.setClientID(rs.getInt("ClientID"));
                 newClient.setName(rs.getNString("Name"));
+                String roomID = String.valueOf(rs.getInt("RoomID"));
                 newClient.setCCCD(rs.getString("CCCD"));
                 newClient.setPhone(rs.getString("Phone"));
                 newClient.setAddress(rs.getNString("Address"));
                 clientList.add(newClient);
+                roomList.add(roomID);
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -200,7 +200,7 @@ public class ClientsUIController implements Initializable {
         BoxBlur blur = new BoxBlur(5, 5, 3);
         mainWindow.setEffect(blur);
         nameTextField.setText(client.getName());
-        //roomIDTextField.setText(room.get);
+        roomIDTextField.setText(room);
         CCCDTextField.setText(client.getCCCD());
         phoneTextField.setText(client.getPhone());
         addressTextField.setText(client.getAddress());
@@ -231,7 +231,7 @@ public class ClientsUIController implements Initializable {
     private void saveChanges() throws SQLException {
         Client updateClient = new Client();
         updateClient.setClientID(client.getClientID());
-        //roomID
+        String updateRoomID = roomIDTextField.getText();
         updateClient.setName(nameTextField.getText());
         updateClient.setCCCD(CCCDTextField.getText());
         updateClient.setPhone(phoneTextField.getText());
@@ -240,10 +240,11 @@ public class ClientsUIController implements Initializable {
         for (int i = 0; i < clientList.size(); i++) {
             if (clientList.get(i).equals(client)) {
                 clientList.set(i, updateClient);
+                roomList.set(i, updateRoomID);
                 updateClient.updateClient();
 
                 // Có vấn đề
-                AnchorPane pane = createPane(updateClient, room);
+                AnchorPane pane = createPane(updateClient, updateRoomID);
                 tripleFrameList.get(i / 3).getChildren().set(i % 3, pane);
                 frameList.set(i, pane);
 

@@ -189,7 +189,7 @@
                         <Button layoutX="180.0" layoutY="264.0" mnemonicParsing="false" onAction="#addClient" text="Save" />
                      </children>
                   </AnchorPane>
-                  <AnchorPane fx:id="addWindow1" layoutX="100.0" layoutY="101.0" prefHeight="352.0" prefWidth="384.0" style="-fx-view-order: 0;" visible="false">
+                  <AnchorPane fx:id="editWindow" layoutX="100.0" layoutY="101.0" prefHeight="352.0" prefWidth="384.0" style="-fx-view-order: 0;" visible="false" AnchorPane.bottomAnchor="100.0" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="100.0" AnchorPane.topAnchor="100.0">
                      <children>
                         <VBox fx:id="VBoxxxxx1" layoutX="100.0" layoutY="89.0">
                            <children>
@@ -202,7 +202,7 @@
                               <HBox prefHeight="30.0" prefWidth="242.0">
                                  <children>
                                     <Label prefHeight="27.0" prefWidth="90.0" text="Room Number" />
-                                    <TextField fx:id="roomIDAddTextField1" />
+                                    <TextField fx:id="roomIDTextField" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="242.0">
