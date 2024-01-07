@@ -107,7 +107,7 @@ public class ClientsUIController implements Initializable {
                 Client newClient = new Client();
                 newClient.setClientID(rs.getInt("ClientID"));
                 newClient.setName(rs.getNString("Name"));
-                String roomID = String.valueOf(rs.getInt("RoomID"));
+                newClient.setRoomID(rs.getInt("RoomID"));
                 newClient.setCCCD(rs.getString("CCCD"));
                 newClient.setPhone(rs.getString("Phone"));
                 newClient.setAddress(rs.getNString("Address"));

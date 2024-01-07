@@ -10,7 +10,6 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.effect.BoxBlur;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.HBox;
 import javafx.util.Callback;
 import motelManagementSystem.App;
 import motelManagementSystem.DatabaseConnection;
@@ -126,7 +125,7 @@ public class RoomsUIController implements Initializable {
     @FXML
     private TextField descriptionEditTextField;
     @FXML
-    private ComboBox<String> statusEditComboBox;
+    private TextField statusEditTextField;
     private ObservableList<Room> allRoomList;
     private ObservableList<Room> usedRoomList;
     private ObservableList<Room> availableRoomList;
@@ -162,7 +161,6 @@ public class RoomsUIController implements Initializable {
         usedRoomList = FXCollections.observableArrayList();
         availableRoomList = FXCollections.observableArrayList();
         statusComboBox.setItems(list);
-        statusEditComboBox.setItems(list);
         getDataList();
 
         idColumn.setCellValueFactory(new PropertyValueFactory<Room, Integer>("id"));
@@ -294,7 +292,7 @@ public class RoomsUIController implements Initializable {
         mainWindow.setEffect(blur);
         idEditTextField.setText(String.valueOf(room.getId()));
         sizeEditTextField.setText(room.getSize());
-        statusEditComboBox.setValue(room.getStatus());
+        statusEditTextField.setText(room.getStatus());
         moneyEditTextField.setText(String.valueOf(room.getMoney()));
         waterEditTextField.setText(String.valueOf(room.getWater()));
         electricEditTextField.setText(String.valueOf(room.getElectric()));
@@ -351,14 +349,14 @@ public class RoomsUIController implements Initializable {
         updateRoom.setWater(Integer.parseInt(waterEditTextField.getText()));
         updateRoom.setDescription(descriptionEditTextField.getText());
         updateRoom.setExtra(Integer.parseInt(extraEditTextField.getText()));
-        updateRoom.setStatus(statusEditComboBox.getValue());
+        updateRoom.setStatus(statusEditTextField.getText());
         for (int i = 0; i < allRoomList.size(); i++) {
             if (allRoomList.get(i).equals(room)) {
                 allRoomList.set(i, updateRoom);
                 updateRoom.updateRoom();
             }
         }
-        if (statusEditComboBox.getValue().equals("Available")) {
+        if (statusEditTextField.getText().equals("Available")) {
             boolean check = false;
             for (int i = 0; i < availableRoomList.size(); i++) {
                 if (availableRoomList.get(i).equals(room)) {

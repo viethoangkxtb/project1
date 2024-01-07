@@ -14,7 +14,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="motelManagementSystem.controller.RoomsUIController">
+<AnchorPane prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="motelManagementSystem.controller.RoomsUIController">
    <children>
       <HBox prefHeight="100.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -154,7 +154,7 @@
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                         </TableView>
-                        <Button layoutX="99.0" layoutY="118.0" mnemonicParsing="false" onAction="#openAddWindow" text="Add New Room" />
+                        <Button layoutX="131.0" layoutY="118.0" mnemonicParsing="false" onAction="#openAddWindow" text="Add new room" />
                         <Button layoutX="274.0" layoutY="118.0" mnemonicParsing="false" onAction="#switchAllRoomTable" text="All Rooms" />
                         <Button layoutX="546.0" layoutY="118.0" mnemonicParsing="false" onAction="#switchAvailableRoomTable" text="Available Rooms" />
                         <Button layoutX="410.0" layoutY="118.0" mnemonicParsing="false" onAction="#switchUsedRoomTable" text="Used Rooms" />
@@ -385,7 +385,7 @@
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="219.0">
                                  <children>
-                                    <ComboBox fx:id="statusEditComboBox" prefWidth="150.0" />
+                                    <TextField fx:id="statusEditTextField" editable="false" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="219.0">
