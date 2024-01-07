@@ -132,9 +132,9 @@
                <children>
                   <AnchorPane fx:id="mainWindow" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                      <children>
-                        <Text layoutX="336.0" layoutY="46.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Rooms" AnchorPane.leftAnchor="336.0" AnchorPane.topAnchor="13.626953125">
+                        <Text layoutX="336.0" layoutY="46.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Rooms" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="40.0">
                            <font>
-                              <Font size="30.0" />
+                              <Font size="32.0" />
                            </font>
                         </Text>
                         <TableView fx:id="allRoomsTable" layoutX="6.0" layoutY="139.0" prefHeight="543.0" prefWidth="690.0" AnchorPane.bottomAnchor="42.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="182.0">
@@ -153,10 +153,10 @@
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                         </TableView>
-                        <Button layoutX="74.0" layoutY="72.0" mnemonicParsing="false" onAction="#openAddWindow" text="Add New Room" />
-                        <Button layoutX="229.0" layoutY="72.0" mnemonicParsing="false" onAction="#switchAllRoomTable" text="All Rooms" />
-                        <Button layoutX="521.0" layoutY="72.0" mnemonicParsing="false" onAction="#switchAvailableRoomTable" text="Available Rooms" />
-                        <Button layoutX="386.0" layoutY="72.0" mnemonicParsing="false" onAction="#switchUsedRoomTable" text="Used Rooms" />
+                        <Button layoutX="99.0" layoutY="118.0" mnemonicParsing="false" onAction="#openAddWindow" text="Add New Room" />
+                        <Button layoutX="274.0" layoutY="118.0" mnemonicParsing="false" onAction="#switchAllRoomTable" text="All Rooms" />
+                        <Button layoutX="546.0" layoutY="118.0" mnemonicParsing="false" onAction="#switchAvailableRoomTable" text="Available Rooms" />
+                        <Button layoutX="410.0" layoutY="118.0" mnemonicParsing="false" onAction="#switchUsedRoomTable" text="Used Rooms" />
                         <TableView fx:id="usedRoomsTable" layoutX="7.0" layoutY="137.0" prefHeight="543.0" prefWidth="690.0" visible="false" AnchorPane.bottomAnchor="42.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="182.0">
                            <columns>
                               <TableColumn fx:id="idUsedColumn" prefWidth="60.0" text="Number" />

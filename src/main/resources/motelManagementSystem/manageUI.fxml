@@ -123,9 +123,9 @@
             </AnchorPane>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS">
                <children>
-                  <Text layoutX="393.0" layoutY="46.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Manage" AnchorPane.leftAnchor="393.0" AnchorPane.topAnchor="13.626953125">
+                  <Text layoutX="393.0" layoutY="46.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Manage" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="40.0">
                      <font>
-                        <Font size="30.0" />
+                        <Font size="32.0" />
                      </font>
                   </Text>
                </children>

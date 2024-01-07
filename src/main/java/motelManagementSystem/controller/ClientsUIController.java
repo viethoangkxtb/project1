@@ -130,20 +130,20 @@ public class ClientsUIController implements Initializable {
         Label nameLabel = new Label(client.getName());
         nameLabel.setPrefSize(224, 27.2);
         nameLabel.setFont(Font.font(24));
-        nameLabel.setTextFill(Paint.valueOf("white"));
+        nameLabel.setTextFill(Paint.valueOf("black"));
         nameLabel.setPadding(new Insets(-10, 0, -10, 0));
 
         Label roomLabel = new Label(room);
         roomLabel.setPrefSize(161.6, 21.6);
         roomLabel.setFont(Font.font(20));
-        roomLabel.setTextFill(Paint.valueOf("white"));
+        roomLabel.setTextFill(Paint.valueOf("black"));
         roomLabel.setPadding(new Insets(-10, 0, -10, 0));
 
         Button btn = new Button("Edit Client Profile");
         btn.setPrefSize(194.4, 30.4);
         btn.setFont(Font.font(14));
         btn.setTextFill(Paint.valueOf("white"));
-        btn.setStyle("-fx-background-color: #767676;-fx-background-radius: 10; -fx-border-radius: 10;");
+        btn.setStyle("-fx-background-color: #4CAF50;-fx-background-radius: 10; -fx-border-radius: 10;");
         btn.setOnAction(e -> {
             this.client = client;
             this.room = room;
@@ -157,7 +157,7 @@ public class ClientsUIController implements Initializable {
         AnchorPane.setLeftAnchor(roomLabel, 27.0);
         AnchorPane.setTopAnchor(btn, 225.0);
         AnchorPane.setLeftAnchor(btn, 60.8);
-        pane.setStyle("-fx-background-color: #3B3B3B;-fx-background-radius: 20; -fx-border-radius: 20;");
+        pane.setStyle("-fx-background-color: #F0F0F0;-fx-background-radius: 20; -fx-border-radius: 20;");
 
         return pane;
     }
@@ -168,6 +168,11 @@ public class ClientsUIController implements Initializable {
         addWindow.setVisible(true);
         BoxBlur blur = new BoxBlur(5, 5, 3);
         mainWindow.setEffect(blur);
+        nameAddTextField.setText(null);
+        cccdAddTextField.setText(null);
+        phoneAddTextField.setText(null);
+        addressAddTextField.setText(null);
+        roomIDTextField.setText(null);
     }
 
     @FXML
