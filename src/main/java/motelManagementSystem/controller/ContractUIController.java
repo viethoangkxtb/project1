@@ -5,17 +5,17 @@ import motelManagementSystem.App;
 
 import java.io.IOException;
 
-public class ManageUIController {
+public class ContractUIController {
     @FXML
     public void switchToHome() throws IOException {
         App.setRoot("homeUI");
     }
     @FXML
-    public void switchToManage() throws IOException {
-        App.setRoot("manageUI");
+    public void switchToContract() throws IOException {
+        App.setRoot("ContractUI");
     }
     @FXML
-    public void switchToDevices() throws IOException {
+    public void switchToRooms() throws IOException {
         App.setRoot("roomsUI");
     }
     @FXML
@@ -23,7 +23,7 @@ public class ManageUIController {
         App.setRoot("clientsUI");
     }
     @FXML
-    public void switchToProfile() throws IOException {
+    public void switchToBills() throws IOException {
         App.setRoot("billsUI");
     }
 }

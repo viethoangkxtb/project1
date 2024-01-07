@@ -67,8 +67,8 @@ public class ClientsUIController implements Initializable {
         App.setRoot("homeUI");
     }
     @FXML
-    public void switchToManage() throws IOException {
-        App.setRoot("manageUI");
+    public void switchToContract() throws IOException {
+        App.setRoot("contractUI");
     }
     @FXML
     public void switchToRooms() throws IOException {
