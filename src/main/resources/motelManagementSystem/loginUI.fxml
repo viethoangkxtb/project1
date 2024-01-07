@@ -9,24 +9,24 @@
 
 <AnchorPane prefHeight="800" prefWidth="1280" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="motelManagementSystem.controller.LoginUIController">
    <children>
-      <PasswordField fx:id="pwField" layoutX="971.0" layoutY="430.0" prefHeight="46.0" prefWidth="232.0" promptText="Password">
+      <PasswordField fx:id="pwField" layoutX="859.0" layoutY="423.0" prefHeight="46.0" prefWidth="232.0" promptText="Password">
          <font>
             <Font size="18.0" />
          </font></PasswordField>
-      <TextField fx:id="accField" layoutX="971.0" layoutY="369.0" prefHeight="46.0" prefWidth="232.0" promptText="Usename">
+      <TextField fx:id="accField" layoutX="859.0" layoutY="362.0" prefHeight="46.0" prefWidth="232.0" promptText="Usename">
          <font>
             <Font size="18.0" />
          </font></TextField>
-      <Button fx:id="signinButton" layoutX="1047.0" layoutY="492.0" mnemonicParsing="false" onAction="#switchToHome" text="Sign in">
+      <Button fx:id="signinButton" layoutX="935.0" layoutY="485.0" mnemonicParsing="false" onAction="#switchToHome" text="Sign in">
          <font>
             <Font size="18.0" />
          </font></Button>
-      <Text layoutX="955.0" layoutY="264.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Welcome">
+      <Text layoutX="843.0" layoutY="257.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Welcome">
          <font>
             <Font size="64.0" />
          </font>
       </Text>
-      <Text layoutX="937.0" layoutY="331.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign in to continue">
+      <Text layoutX="825.0" layoutY="324.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign in to continue">
          <font>
             <Font size="36.0" />
          </font>
