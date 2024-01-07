@@ -358,30 +358,30 @@ public class RoomsUIController implements Initializable {
                 updateRoom.updateRoom();
             }
         }
-        if (updateRoom.getStatus().equals("Available")) {
+        if (statusEditComboBox.getValue().equals("Available")) {
             boolean check = false;
             for (int i = 0; i < availableRoomList.size(); i++) {
-                if (availableRoomList.get(i).equals(updateRoom)) {
-                    availableRoomList.set(i, updateRoom);
+                if (availableRoomList.get(i).equals(room)) {
                     check = true;
+                    availableRoomList.set(i,updateRoom);
                 }
             }
             if (!check) {
-                usedRoomList.remove(updateRoom);
+                usedRoomList.remove(room);
                 availableRoomList.add(updateRoom);
             }
         }
         else {
             boolean check = false;
             for (int i = 0; i < usedRoomList.size(); i++) {
-                if (usedRoomList.get(i).equals(updateRoom)) {
-                    usedRoomList.set(i, updateRoom);
+                if (usedRoomList.get(i).equals(room)) {
                     check = true;
+                    usedRoomList.set(i, updateRoom);
                 }
             }
             if (!check) {
-                availableRoomList.remove(updateRoom);
                 usedRoomList.add(updateRoom);
+                availableRoomList.remove(room);
             }
         }
         closePopup();
