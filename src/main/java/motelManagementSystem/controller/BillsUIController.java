@@ -1,5 +1,6 @@
 package motelManagementSystem.controller;
 
+import javafx.beans.value.ChangeListener;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -107,7 +108,7 @@ public class BillsUIController implements Initializable {
     private ComboBox<String> statusAddComboBox;
     @FXML
     private TextField ngayThuTienAddTextField;
-    ObservableList<String> list = FXCollections.observableArrayList("Paid", "UnPaid");
+    ObservableList<String> list = FXCollections.observableArrayList("UnPaid", "Paid");
 
     @FXML
     private TextField billIDEditTextField;
@@ -149,6 +150,7 @@ public class BillsUIController implements Initializable {
         paidBillList = FXCollections.observableArrayList();
 
         statusAddComboBox.setItems(list);
+        statusEditComboBox.setItems(list);
         getDataList();
 
         billIDPaidColumn.setCellValueFactory(new PropertyValueFactory<Bill, Integer>("billID"));
@@ -164,9 +166,69 @@ public class BillsUIController implements Initializable {
         totalUnPaidColumn.setCellValueFactory(new PropertyValueFactory<Bill, Integer>("total"));
         statusUnPaidColumn.setCellValueFactory(new PropertyValueFactory<Bill, String>("status"));
         unPaidTable.setItems(unPaidBillList);
+        //
+        // Khóa chỉnh sửa
+        totalAddTextField.setEditable(false);
+        totalEditTextField.setEditable(false);
 
         addButtonToTable(editPaidColumn);
         addButtonToTable(editUnPaidColumn);
+        setupAutoCalculationAdd();
+        setupAutoCalculationEdit();
+    }
+
+    private void setupAutoCalculationAdd() {
+        ChangeListener<String> calculateTotalListener = (observable, oldValue, newValue) -> calculateAddTotal();
+
+        moneyAddTextField.textProperty().addListener(calculateTotalListener);
+        electricAddTextField.textProperty().addListener(calculateTotalListener);
+        kwhAddTextField.textProperty().addListener(calculateTotalListener);
+        waterAddTextField.textProperty().addListener(calculateTotalListener);
+        extraAddTextField.textProperty().addListener(calculateTotalListener);
+    }
+
+    private void calculateAddTotal() {
+        try {
+
+            int money = Integer.parseInt(moneyAddTextField.getText());
+            int electric = Integer.parseInt(electricAddTextField.getText());
+            int kwh = Integer.parseInt(kwhAddTextField.getText());
+            int water = Integer.parseInt(waterAddTextField.getText());
+            int extra = Integer.parseInt(extraAddTextField.getText());
+
+            int total = money + electric * kwh + water + extra;
+            totalAddTextField.setText(String.valueOf(total));
+
+        } catch (NumberFormatException e) {
+            totalAddTextField.clear();
+        }
+    }
+
+    private void setupAutoCalculationEdit() {
+        ChangeListener<String> calculateTotalListener = (observable, oldValue, newValue) -> calculateEditTotal();
+
+        moneyEditTextField.textProperty().addListener(calculateTotalListener);
+        electricEditTextField.textProperty().addListener(calculateTotalListener);
+        kwhEditTextField.textProperty().addListener(calculateTotalListener);
+        waterEditTextField.textProperty().addListener(calculateTotalListener);
+        extraEditTextField.textProperty().addListener(calculateTotalListener);
+    }
+
+    private void calculateEditTotal() {
+        try {
+
+            int money = Integer.parseInt(moneyEditTextField.getText());
+            int electric = Integer.parseInt(electricEditTextField.getText());
+            int kwh = Integer.parseInt(kwhEditTextField.getText());
+            int water = Integer.parseInt(waterEditTextField.getText());
+            int extra = Integer.parseInt(extraEditTextField.getText());
+
+            int total = money + electric * kwh + water + extra;
+            totalEditTextField.setText(String.valueOf(total));
+
+        } catch (NumberFormatException e) {
+            totalEditTextField.clear();
+        }
     }
 
     // Lấy dữ liệu từ database
