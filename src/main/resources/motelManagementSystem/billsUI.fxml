@@ -47,7 +47,7 @@
                                     <Insets top="5.0" />
                                  </HBox.margin>
                               </FontAwesomeIcon>
-                              <Label fx:id="manageButton" onMouseClicked="#switchToContract" prefHeight="30.0" prefWidth="203.0" text="Manage" textAlignment="CENTER">
+                              <Label fx:id="manageButton" onMouseClicked="#switchToContract" prefHeight="30.0" prefWidth="203.0" text="Contract" textAlignment="CENTER">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
