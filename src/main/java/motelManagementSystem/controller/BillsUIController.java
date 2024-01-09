@@ -15,8 +15,6 @@ import javafx.util.Callback;
 import motelManagementSystem.App;
 import motelManagementSystem.DatabaseConnection;
 import motelManagementSystem.classes.Bill;
-import motelManagementSystem.classes.Client;
-import motelManagementSystem.classes.Room;
 
 import java.io.IOException;
 import java.net.URL;
@@ -48,26 +46,29 @@ public class BillsUIController implements Initializable {
         App.setRoot("billsUI");
     }
     @FXML
+    private Button switchTableButton;
+    @FXML
     private AnchorPane mainWindow;
     @FXML
     private AnchorPane editWindow;
     @FXML
     private AnchorPane addWindow;
     @FXML
-    private TableView<Bill> paidTable;
+    private TableView<Bill> allTable;
+    @FXML
+    private TableColumn<Bill, Integer> billIDColumn;
+    @FXML
+    private TableColumn<Bill, String> nameColumn;
+    @FXML
+    private TableColumn<Bill, Integer> roomIDColumn;
+    @FXML
+    private TableColumn<Bill, Integer> totalColumn;
+    @FXML
+    private TableColumn<Bill, String> statusColumn;
+    @FXML
+    private TableColumn<Bill, Void> editColumn;
     @FXML
     private TableView<Bill> unPaidTable;
-    @FXML
-    private TableColumn<Bill, Integer> billIDPaidColumn;
-    @FXML
-    private TableColumn<Bill, String> tenPaidColumn;
-    @FXML
-    private TableColumn<Bill, Integer> roomIDPaidColumn;
-    @FXML
-    private TableColumn<Bill, Integer> totalPaidColumn;
-    @FXML
-    private TableColumn<Bill, String> statusPaidColumn;
-
     @FXML
     private TableColumn<Bill, Integer> billIDUnPaidColumn;
     @FXML
@@ -79,15 +80,13 @@ public class BillsUIController implements Initializable {
     @FXML
     private TableColumn<Bill, String> statusUnPaidColumn;
     @FXML
-    private TableColumn<Bill, Void> editPaidColumn;
-    @FXML
     private TableColumn<Bill, Void> editUnPaidColumn;
     @FXML
     private TextField billIDAddTextField;
     @FXML
     private TextField nameAddTextField;
     @FXML
-    private TextField roomIDAddTextField;
+    private ComboBox<String> roomIDAddComboBox;
     @FXML
     private TextField moneyAddTextField;
     @FXML
@@ -115,7 +114,7 @@ public class BillsUIController implements Initializable {
     @FXML
     private TextField nameEditTextField;
     @FXML
-    private TextField roomIDEditTextField;
+    private ComboBox<String> roomIDEditComboBox;
     @FXML
     private TextField moneyEditTextField;
     @FXML
@@ -137,41 +136,46 @@ public class BillsUIController implements Initializable {
     @FXML
     private TextField ngayThuTienEditTextField;
     private ObservableList<Bill> allBillList;
-    private ObservableList<Bill> paidBillList;
     private ObservableList<Bill> unPaidBillList;
+    private ObservableList<String> roomList;
     private Bill bill;
-    private Room room;
-    private Client client;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         allBillList = FXCollections.observableArrayList();
         unPaidBillList = FXCollections.observableArrayList();
-        paidBillList = FXCollections.observableArrayList();
+        roomList = FXCollections.observableArrayList();
 
         statusAddComboBox.setItems(list);
         statusEditComboBox.setItems(list);
-        getDataList();
+        try {
+            getDataList();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
 
-        billIDPaidColumn.setCellValueFactory(new PropertyValueFactory<Bill, Integer>("billID"));
-        roomIDPaidColumn.setCellValueFactory(new PropertyValueFactory<Bill, Integer>("roomID"));
-        tenPaidColumn.setCellValueFactory(new PropertyValueFactory<Bill, String>("name"));
-        totalPaidColumn.setCellValueFactory(new PropertyValueFactory<Bill, Integer>("total"));
-        statusPaidColumn.setCellValueFactory(new PropertyValueFactory<Bill, String>("status"));
-        paidTable.setItems(paidBillList);
+        billIDColumn.setCellValueFactory(new PropertyValueFactory<Bill, Integer>("billID"));
+        roomIDColumn.setCellValueFactory(new PropertyValueFactory<Bill, Integer>("roomID"));
+        nameColumn.setCellValueFactory(new PropertyValueFactory<Bill, String>("clientName"));
+        totalColumn.setCellValueFactory(new PropertyValueFactory<Bill, Integer>("total"));
+        statusColumn.setCellValueFactory(new PropertyValueFactory<Bill, String>("status"));
+        allTable.setItems(allBillList);
 
         billIDUnPaidColumn.setCellValueFactory(new PropertyValueFactory<Bill, Integer>("billID"));
         roomIDUnPaidColumn.setCellValueFactory(new PropertyValueFactory<Bill, Integer>("roomID"));
-        tenUnPaidColumn.setCellValueFactory(new PropertyValueFactory<Bill, String>("name"));
+        tenUnPaidColumn.setCellValueFactory(new PropertyValueFactory<Bill, String>("clientName"));
         totalUnPaidColumn.setCellValueFactory(new PropertyValueFactory<Bill, Integer>("total"));
         statusUnPaidColumn.setCellValueFactory(new PropertyValueFactory<Bill, String>("status"));
         unPaidTable.setItems(unPaidBillList);
+
+        roomIDAddComboBox.setItems(roomList);
+        roomIDEditComboBox.setItems(roomList);
         //
         // Khóa chỉnh sửa
         totalAddTextField.setEditable(false);
         totalEditTextField.setEditable(false);
 
-        addButtonToTable(editPaidColumn);
+        addButtonToTable(editColumn);
         addButtonToTable(editUnPaidColumn);
         setupAutoCalculationAdd();
         setupAutoCalculationEdit();
@@ -189,7 +193,6 @@ public class BillsUIController implements Initializable {
 
     private void calculateAddTotal() {
         try {
-
             int money = Integer.parseInt(moneyAddTextField.getText());
             int electric = Integer.parseInt(electricAddTextField.getText());
             int kwh = Integer.parseInt(kwhAddTextField.getText());
@@ -232,34 +235,84 @@ public class BillsUIController implements Initializable {
     }
 
     // Lấy dữ liệu từ database
-    private void getDataList() {
+    private void getDataList() throws SQLException {
         DatabaseConnection catConn = new DatabaseConnection();
         Connection connectDB = catConn.getConnection();
 
-        String selectAllData ="SELECT b.*, r.*, c.Name FROM Bill b, Room r, Client c " +
+        String selectAllData = "SELECT b.*, c.Name FROM Bill b, Room r, Client c " +
                 "WHERE b.RoomID = r.ID AND r.ID = c.RoomID";
-        try {
-            PreparedStatement statement = connectDB.prepareStatement(selectAllData);
-            ResultSet rs = statement.executeQuery();
 
-            while (rs.next()) {
-                Bill newBill = new Bill();
-                newBill.setBillID(rs.getInt("BillID"));
-                newBill.setRoomID(rs.getInt("ID"));
-                newBill.setKwh(rs.getInt("Kwh"));
-                newBill.setTotal(rs.getInt("Total"));
-                newBill.setThang(rs.getInt("Thang"));
-                newBill.setNam(rs.getInt("Nam"));
-                newBill.setStatus(rs.getString("Status"));
-                newBill.setNgayThuTien(rs.getNString("NgayThuTien"));
-                allBillList.add(newBill);
-                if (newBill.getStatus().equals("Paid")) {
-                    paidBillList.add(newBill);
-                }
-                else {
-                    unPaidBillList.add(newBill);
-                }
-            }
+        PreparedStatement statement = connectDB.prepareStatement(selectAllData);
+        ResultSet rs = statement.executeQuery();
+
+        while (rs.next()) {
+            Bill newBill = new Bill();
+            newBill.setBillID(rs.getInt("BillID"));
+            newBill.setRoomID(rs.getInt("RoomID"));
+            newBill.setClientName(rs.getNString("Name"));
+            newBill.setKwh(rs.getInt("Kwh"));
+            newBill.setTotal(rs.getInt("Total"));
+            newBill.setThang(rs.getInt("Thang"));
+            newBill.setNam(rs.getInt("Nam"));
+            newBill.setStatus(rs.getString("Status"));
+            newBill.setNgayThuTien(rs.getString("NgayThuTien"));
+            allBillList.add(newBill);
+        }
+
+        selectAllData = "SELECT ID FROM Room WHERE Status = 'Used'";
+        statement = connectDB.prepareStatement(selectAllData);
+        rs = statement.executeQuery();
+
+        while (rs.next()) {
+            String roomID = String.valueOf(rs.getInt("ID"));
+            roomList.add(roomID);
+        }
+    }
+
+    public void addComboBoxChange(ActionEvent event) {
+        int roomID = Integer.parseInt(roomIDAddComboBox.getValue());
+
+        DatabaseConnection catConn = new DatabaseConnection();
+        Connection connectDB = catConn.getConnection();
+
+        String selectQuery = "SELECT c.Name, Money, Electric, Water, Extra FROM Client c, Room r WHERE r.ID = c.RoomID AND r.ID = " + roomID;
+
+        try {
+            PreparedStatement statement = connectDB.prepareStatement(selectQuery);
+            ResultSet rs = statement.executeQuery();
+            rs.next();
+
+            nameAddTextField.setText(rs.getNString("Name"));
+            moneyAddTextField.setText(String.valueOf(rs.getInt("Money")));
+            electricAddTextField.setText(String.valueOf(rs.getInt("Electric")));
+            waterAddTextField.setText(String.valueOf(rs.getInt("Water")));
+            extraAddTextField.setText(String.valueOf(rs.getInt("Extra")));
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            e.getCause();
+        }
+    }
+
+    public void editComboBoxChange(ActionEvent event) {
+        int roomID = Integer.parseInt(roomIDEditComboBox.getValue());
+
+        DatabaseConnection catConn = new DatabaseConnection();
+        Connection connectDB = catConn.getConnection();
+
+        String selectQuery = "SELECT c.Name, Money, Electric, Water, Extra FROM Client c, Room r WHERE r.ID = c.RoomID AND r.ID = " + roomID;
+
+        try {
+            PreparedStatement statement = connectDB.prepareStatement(selectQuery);
+            ResultSet rs = statement.executeQuery();
+            rs.next();
+
+            nameEditTextField.setText(rs.getNString("Name"));
+            moneyEditTextField.setText(String.valueOf(rs.getInt("Money")));
+            electricEditTextField.setText(String.valueOf(rs.getInt("Electric")));
+            waterEditTextField.setText(String.valueOf(rs.getInt("Water")));
+            extraEditTextField.setText(String.valueOf(rs.getInt("Extra")));
+
         } catch (Exception e) {
             e.printStackTrace();
             e.getCause();
@@ -305,7 +358,7 @@ public class BillsUIController implements Initializable {
         mainWindow.setEffect(blur);
         billIDAddTextField.setText(null);
         nameAddTextField.setText(null);
-        roomIDAddTextField.setText(null);
+        roomIDAddComboBox.setValue(null);
         moneyAddTextField.setText(null);
         electricAddTextField.setText(null);
         kwhAddTextField.setText(null);
@@ -326,14 +379,9 @@ public class BillsUIController implements Initializable {
         BoxBlur blur = new BoxBlur(5, 5, 3);
         mainWindow.setEffect(blur);
         billIDEditTextField.setText(String.valueOf(bill.getBillID()));
-        nameEditTextField.setText(String.valueOf(bill.getBillID()));
-        roomIDEditTextField.setText(String.valueOf(bill.getRoomID()));
-        // Truy vấn
-        //electricEditTextField.setText();
-        moneyEditTextField.setText(String.valueOf(bill.getRoomID()));
+        nameEditTextField.setText(String.valueOf(bill.getClientName()));
+        roomIDEditComboBox.setValue(String.valueOf(bill.getRoomID()));
         kwhEditTextField.setText(String.valueOf(bill.getKwh()));
-        waterEditTextField.setText(String.valueOf(bill.getKwh()));
-        extraEditTextField.setText(String.valueOf(bill.getKwh()));
         totalEditTextField.setText(String.valueOf(bill.getTotal()));
         thangEditTextField.setText(String.valueOf(bill.getThang()));
         namEditTextField.setText(String.valueOf(bill.getNam()));
@@ -352,8 +400,8 @@ public class BillsUIController implements Initializable {
     //TODO Với các phần thêm, xóa, sửa thì phải cập nhật lên database
     public void addBill (ActionEvent event) throws SQLException {
         Bill newBill = new Bill();
-        newBill.setBillID(Integer.parseInt(billIDAddTextField.getText()));
-        newBill.setRoomID(Integer.parseInt(roomIDAddTextField.getText()));
+        newBill.setRoomID(Integer.parseInt(roomIDAddComboBox.getValue()));
+        newBill.setClientName(nameAddTextField.getText());
         newBill.setKwh(Integer.parseInt(kwhAddTextField.getText()));
         newBill.setTotal(Integer.parseInt(totalAddTextField.getText()));
         newBill.setThang(Integer.parseInt(thangAddTextField.getText()));
@@ -362,13 +410,21 @@ public class BillsUIController implements Initializable {
         newBill.setNgayThuTien(ngayThuTienAddTextField.getText());
         allBillList.add(newBill);
 
-        if (statusAddComboBox.getValue().equals("Paid")) {
-            paidBillList.add(newBill);
-        }
-        else {
+        if (statusAddComboBox.getValue().equals("UnPaid")) {
             unPaidBillList.add(newBill);
         }
         newBill.addBill();
+
+        DatabaseConnection catConn = new DatabaseConnection();
+        Connection connectDB = catConn.getConnection();
+
+        String selectAllData = "SELECT BillID FROM Bill WHERE b.RoomID = " + newBill.getRoomID();
+
+        PreparedStatement statement = connectDB.prepareStatement(selectAllData);
+        ResultSet rs = statement.executeQuery();
+        rs.next();
+        newBill.setBillID(rs.getInt("BillID"));
+
         closePopup();
     }
     //Lưu lại thay đổi Bill
@@ -376,7 +432,7 @@ public class BillsUIController implements Initializable {
     public void applyChanges (ActionEvent event) {
         Bill updateBill = new Bill();
         updateBill.setBillID(Integer.parseInt(billIDEditTextField.getText()));
-        updateBill.setRoomID(Integer.parseInt(roomIDEditTextField.getText()));
+        updateBill.setRoomID(Integer.parseInt(roomIDEditComboBox.getValue()));
         updateBill.setKwh(Integer.parseInt(kwhEditTextField.getText()));
         updateBill.setTotal(Integer.parseInt(totalEditTextField.getText()));
         updateBill.setThang(Integer.parseInt(thangEditTextField.getText()));
@@ -389,54 +445,24 @@ public class BillsUIController implements Initializable {
                 updateBill.updateBill();
             }
         }
-        if (statusEditComboBox.getValue().equals("Paid")) {
-            boolean check = false;
-            for (int i = 0; i < paidBillList.size(); i++) {
-                if (paidBillList.get(i).equals(bill)) {
-                    check = true;
-                    paidBillList.set(i,updateBill);
-                }
-            }
-            if (!check) {
-                unPaidBillList.remove(bill);
-                paidBillList.add(updateBill);
-            }
-        }
-        else {
-            boolean check = false;
-            for (int i = 0; i < unPaidBillList.size(); i++) {
-                if (unPaidBillList.get(i).equals(bill)) {
-                    check = true;
-                    unPaidBillList.set(i, updateBill);
-                }
-            }
-            if (!check) {
-                unPaidBillList.add(updateBill);
-                paidBillList.remove(bill);
-            }
-        }
+
         closePopup();
     }
 
     // Button chuyển sang bảng UnPaid Bill
     @FXML
-    private void switchUnPaidTable (ActionEvent event) {
+    private void switchTable (ActionEvent event) {
         if (unPaidTable.isVisible()) {
+            switchTableButton.setText("Unpaid Bills");
+            unPaidTable.setVisible(false);
+            allTable.setVisible(true);
         }
         else {
+            switchTableButton.setText("All Bills");
             unPaidTable.setVisible(true);
-            paidTable.setVisible(false);
+            allTable.setVisible(false);
         }
     }
     // Button chuyển sang bảng Paid Bill
-    @FXML
-    private void switchPaidTable (ActionEvent event) {
-        if (paidTable.isVisible()) {
-        }
-        else {
-            paidTable.setVisible(true);
-            unPaidTable.setVisible(false);
-        }
-    }
 
 }

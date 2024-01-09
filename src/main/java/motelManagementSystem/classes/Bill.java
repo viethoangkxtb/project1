@@ -9,6 +9,7 @@ import java.sql.Statement;
 public class Bill {
     private int billID;
     private int roomID;
+    private String clientName;
     private int kwh;
     private int total;
     private int thang;
@@ -43,6 +44,14 @@ public class Bill {
 
     public void setRoomID(int roomID) {
         this.roomID = roomID;
+    }
+
+    public String getClientName() {
+        return clientName;
+    }
+
+    public void setClientName(String clientName) {
+        this.clientName = clientName;
     }
 
     public int getKwh() {
@@ -96,8 +105,8 @@ public class Bill {
         DatabaseConnection catConn = new DatabaseConnection();
         Connection connectDB = catConn.getConnection();
 
-        String insertQuery = "INSERT INTO Bill(BillID, RoomID, Kwh, Total, Thang, Nam, Status, NgayThuTien) VALUES " +
-                "(" + billID + ", '" + roomID + "', '" + kwh + "', " + total + ", " + thang + ", " + nam + ", N'" + status + "', N'" + ngayThuTien + "')";
+        String insertQuery = "INSERT INTO Bill(RoomID, Kwh, Total, Thang, Nam, Status, NgayThuTien) VALUES " +
+                "('" + roomID + "', '" + kwh + "', " + total + ", " + thang + ", " + nam + ", N'" + status + "', N'" + ngayThuTien + "')";
 
         try {
             Statement statement = connectDB.createStatement();
