@@ -257,6 +257,8 @@ public class BillsUIController implements Initializable {
             newBill.setStatus(rs.getString("Status"));
             newBill.setNgayThuTien(rs.getString("NgayThuTien"));
             allBillList.add(newBill);
+            if (newBill.getStatus().equals("UnPaid"))
+                unPaidBillList.add(newBill);
         }
 
         selectAllData = "SELECT ID FROM Room WHERE Status = 'Used'";
@@ -418,7 +420,7 @@ public class BillsUIController implements Initializable {
         DatabaseConnection catConn = new DatabaseConnection();
         Connection connectDB = catConn.getConnection();
 
-        String selectAllData = "SELECT BillID FROM Bill WHERE b.RoomID = " + newBill.getRoomID();
+        String selectAllData = "SELECT BillID FROM Bill WHERE RoomID = " + newBill.getRoomID();
 
         PreparedStatement statement = connectDB.prepareStatement(selectAllData);
         ResultSet rs = statement.executeQuery();
@@ -433,6 +435,7 @@ public class BillsUIController implements Initializable {
         Bill updateBill = new Bill();
         updateBill.setBillID(Integer.parseInt(billIDEditTextField.getText()));
         updateBill.setRoomID(Integer.parseInt(roomIDEditComboBox.getValue()));
+        updateBill.setClientName(nameEditTextField.getText());
         updateBill.setKwh(Integer.parseInt(kwhEditTextField.getText()));
         updateBill.setTotal(Integer.parseInt(totalEditTextField.getText()));
         updateBill.setThang(Integer.parseInt(thangEditTextField.getText()));
@@ -444,6 +447,13 @@ public class BillsUIController implements Initializable {
                 allBillList.set(i, updateBill);
                 updateBill.updateBill();
             }
+        }
+
+        if (updateBill.getStatus().equals("Paid") )
+            unPaidBillList.remove(bill);
+        else {
+            if (bill.getStatus().equals("Paid"))
+                unPaidBillList.add(updateBill);
         }
 
         closePopup();

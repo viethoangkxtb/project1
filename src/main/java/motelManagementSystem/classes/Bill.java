@@ -127,7 +127,7 @@ public class Bill {
                 "    Total = " + total + ", \n" +
                 "    Thang = " + thang + ", \n" +
                 "    Nam = " + nam + ", \n" +
-                "    Status = " + status + ", \n" +
+                "    Status = '" + status + "', \n" +
                 "    NgayThuTien = '" + ngayThuTien + "'\n" +
                 "WHERE BillID = " + billID + ";";
 
