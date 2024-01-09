@@ -15,6 +15,7 @@ public class App extends Application {
         scene = new Scene(loadFXML("loginUI"), 1280, 800);
         stage.setTitle("Motel Management App");
         stage.setScene(scene);
+        stage.setResizable(false);
         stage.show();
 
     }

@@ -146,6 +146,8 @@ public class BillsUIController implements Initializable {
         unPaidBillList = FXCollections.observableArrayList();
         roomList = FXCollections.observableArrayList();
 
+        FXCollections.sort(unPaidBillList, (bill1, bill2) -> Integer.compare(bill1.getBillID(), bill2.getBillID()));
+
         statusAddComboBox.setItems(list);
         statusEditComboBox.setItems(list);
         try {
@@ -172,7 +174,20 @@ public class BillsUIController implements Initializable {
         roomIDEditComboBox.setItems(roomList);
         //
         // Khóa chỉnh sửa
+        billIDAddTextField.setEditable(false);
+        nameAddTextField.setEditable(false);
+        moneyEditTextField.setEditable(false);
+        electricEditTextField.setEditable(false);
+        waterEditTextField.setEditable(false);
+        extraEditTextField.setEditable(false);
         totalAddTextField.setEditable(false);
+
+        billIDEditTextField.setEditable(false);
+        nameEditTextField.setEditable(false);
+        moneyEditTextField.setEditable(false);
+        electricEditTextField.setEditable(false);
+        waterEditTextField.setEditable(false);
+        extraEditTextField.setEditable(false);
         totalEditTextField.setEditable(false);
 
         addButtonToTable(editColumn);
@@ -448,6 +463,11 @@ public class BillsUIController implements Initializable {
                 updateBill.updateBill();
             }
         }
+        for (int i = 0; i < unPaidBillList.size(); i++) {
+            if (unPaidBillList.get(i).equals(bill)) {
+                unPaidBillList.set(i, updateBill);
+            }
+        }
 
         if (updateBill.getStatus().equals("Paid") )
             unPaidBillList.remove(bill);
@@ -461,14 +481,15 @@ public class BillsUIController implements Initializable {
 
     // Button chuyển sang bảng UnPaid Bill
     @FXML
-    private void switchTable (ActionEvent event) {
+    private void switchAllTable (ActionEvent event) {
         if (unPaidTable.isVisible()) {
-            switchTableButton.setText("Unpaid Bills");
             unPaidTable.setVisible(false);
             allTable.setVisible(true);
         }
-        else {
-            switchTableButton.setText("All Bills");
+    }
+    @FXML
+    private void switchUnPaidTable(ActionEvent event) {
+        if (allTable.isVisible()) {
             unPaidTable.setVisible(true);
             allTable.setVisible(false);
         }

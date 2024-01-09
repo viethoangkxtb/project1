@@ -14,7 +14,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="motelManagementSystem.controller.BillsUIController">
+<AnchorPane prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="motelManagementSystem.controller.BillsUIController">
    <children>
       <HBox prefHeight="100.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -130,20 +130,20 @@
                <children>
                   <AnchorPane fx:id="mainWindow" prefHeight="690.0" prefWidth="750.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                      <children>
-                        <TableView fx:id="allTable" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="42.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="250.0" AnchorPane.topAnchor="182.0">
+                        <TableView fx:id="allTable" prefHeight="200.0" prefWidth="200.0" visible="false" AnchorPane.bottomAnchor="42.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="250.0" AnchorPane.topAnchor="182.0">
                           <columns>
                             <TableColumn fx:id="billIDColumn" text="BillID" />
                             <TableColumn fx:id="nameColumn" prefWidth="120.0" text="Name" />
                               <TableColumn fx:id="roomIDColumn" text="RoomID" />
                               <TableColumn fx:id="totalColumn" text="Total" />
                               <TableColumn fx:id="statusColumn" text="Status" />
-                              <TableColumn fx:id="editColumn" prefWidth="50.0" text="Paid" />
+                              <TableColumn fx:id="editColumn" prefWidth="50.0" text="All Bills" />
                           </columns>
                            <columnResizePolicy>
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                         </TableView>
-                        <TableView fx:id="unPaidTable" layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="200.0" visible="false" AnchorPane.bottomAnchor="42.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="250.0" AnchorPane.topAnchor="182.0">
+                        <TableView fx:id="unPaidTable" layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="42.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="250.0" AnchorPane.topAnchor="182.0">
                            <columns>
                               <TableColumn fx:id="billIDUnPaidColumn" text="BillID" />
                               <TableColumn fx:id="tenUnPaidColumn" prefWidth="120.0" text="Name" />
@@ -156,13 +156,14 @@
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                         </TableView>
-                        <Button fx:id="switchTableButton" layoutX="214.0" layoutY="118.0" mnemonicParsing="false" onAction="#switchTable" text="Unpaid Bills" />
+                        <Button fx:id="switchTableButton" layoutX="214.0" layoutY="118.0" mnemonicParsing="false" onAction="#switchUnPaidTable" text="UnPaid Bills" />
                         <Button layoutX="84.0" layoutY="118.0" mnemonicParsing="false" onAction="#openAddWindow" text="Add New Bills" />
+                        <Button fx:id="switchTableButton1" layoutX="335.0" layoutY="118.0" mnemonicParsing="false" onAction="#switchAllTable" text="All Bills" />
                      </children>
                   </AnchorPane>
                   <AnchorPane fx:id="addWindow" layoutX="44.0" layoutY="92.8" prefHeight="707.0" prefWidth="686.0" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="44.0" AnchorPane.rightAnchor="350.0" AnchorPane.topAnchor="93.0">
                      <children>
-                        <VBox layoutX="122.0" layoutY="20.0" prefHeight="698.0" prefWidth="466.0">
+                        <VBox layoutX="122.0" layoutY="20.0" prefHeight="698.0" prefWidth="500.0">
                            <children>
                               <HBox prefHeight="30.0" prefWidth="466.0">
                                  <children>
@@ -172,14 +173,14 @@
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="466.0">
                                  <children>
-                                    <Label prefHeight="25.0" prefWidth="90.0" text="Name" />
-                                    <TextField fx:id="nameAddTextField" />
+                                    <Label prefHeight="25.0" prefWidth="90.0" text="Room ID" />
+                                    <ComboBox fx:id="roomIDAddComboBox" onAction="#addComboBoxChange" prefWidth="150.0" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="466.0">
                                  <children>
-                                    <Label prefHeight="25.0" prefWidth="90.0" text="Room ID" />
-                                    <ComboBox fx:id="roomIDAddComboBox" onAction="#addComboBoxChange" prefWidth="150.0" />
+                                    <Label prefHeight="25.0" prefWidth="90.0" text="Name" />
+                                    <TextField fx:id="nameAddTextField" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="466.0">
@@ -196,12 +197,6 @@
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="466.0">
                                  <children>
-                                    <Label prefHeight="25.0" prefWidth="90.0" text="Kwh" />
-                                    <TextField fx:id="kwhAddTextField" />
-                                 </children>
-                              </HBox>
-                              <HBox prefHeight="30.0" prefWidth="466.0">
-                                 <children>
                                     <Label prefHeight="25.0" prefWidth="90.0" text="Water" />
                                     <TextField fx:id="waterAddTextField" />
                                  </children>
@@ -214,8 +209,15 @@
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="466.0">
                                  <children>
-                                    <Label prefHeight="25.0" prefWidth="90.0" text="Total" />
+                                    <Label prefHeight="25.0" prefWidth="90.0" text="Kwh" />
+                                    <TextField fx:id="kwhAddTextField" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="30.0" prefWidth="466.0" spacing="20.0">
+                                 <children>
+                                    <Label prefHeight="26.0" prefWidth="69.0" text="Total" />
                                     <TextField fx:id="totalAddTextField" />
+                                    <Label prefHeight="26.0" prefWidth="225.0" text="Money + Electric * Kwh + Water + Extra" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="466.0">
@@ -259,7 +261,7 @@
                   </Text>
                   <AnchorPane fx:id="editWindow" layoutX="54.0" layoutY="102.8" prefHeight="707.0" prefWidth="686.0" visible="false" AnchorPane.leftAnchor="44.0" AnchorPane.topAnchor="93.0">
                      <children>
-                        <VBox layoutX="122.0" layoutY="20.0" prefHeight="698.0" prefWidth="466.0">
+                        <VBox layoutX="122.0" layoutY="20.0" prefHeight="698.0" prefWidth="500.0">
                            <children>
                               <HBox prefHeight="30.0" prefWidth="466.0">
                                  <children>
@@ -269,14 +271,14 @@
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="466.0">
                                  <children>
-                                    <Label prefHeight="25.0" prefWidth="90.0" text="Name" />
-                                    <TextField fx:id="nameEditTextField" />
+                                    <Label prefHeight="25.0" prefWidth="90.0" text="Room ID" />
+                                    <ComboBox fx:id="roomIDEditComboBox" onAction="#editComboBoxChange" prefWidth="150.0" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="466.0">
                                  <children>
-                                    <Label prefHeight="25.0" prefWidth="90.0" text="Room ID" />
-                                    <ComboBox fx:id="roomIDEditComboBox" onAction="#editComboBoxChange" prefWidth="150.0" />
+                                    <Label prefHeight="25.0" prefWidth="90.0" text="Name" />
+                                    <TextField fx:id="nameEditTextField" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="466.0">
@@ -293,12 +295,6 @@
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="466.0">
                                  <children>
-                                    <Label prefHeight="25.0" prefWidth="90.0" text="Kwh" />
-                                    <TextField fx:id="kwhEditTextField" />
-                                 </children>
-                              </HBox>
-                              <HBox prefHeight="30.0" prefWidth="466.0">
-                                 <children>
                                     <Label prefHeight="25.0" prefWidth="90.0" text="Water" />
                                     <TextField fx:id="waterEditTextField" />
                                  </children>
@@ -311,8 +307,15 @@
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="466.0">
                                  <children>
-                                    <Label prefHeight="25.0" prefWidth="90.0" text="Total" />
+                                    <Label prefHeight="25.0" prefWidth="90.0" text="Kwh" />
+                                    <TextField fx:id="kwhEditTextField" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="30.0" prefWidth="466.0" spacing="20.0">
+                                 <children>
+                                    <Label prefHeight="26.0" prefWidth="69.0" text="Total" />
                                     <TextField fx:id="totalEditTextField" />
+                                    <Label prefHeight="26.0" prefWidth="225.0" text="Money + Electric * Kwh + Water + Extra" />
                                  </children>
                               </HBox>
                               <HBox prefHeight="30.0" prefWidth="466.0">
