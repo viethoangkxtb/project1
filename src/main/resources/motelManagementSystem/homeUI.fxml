@@ -127,7 +127,7 @@
             </AnchorPane>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS">
                <children>
-                  <Text layoutX="459.0" layoutY="46.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Home" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="40.0">
+                  <Text layoutX="459.0" layoutY="46.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Ban Mai Motel" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="40.0">
                      <font>
                         <Font size="32.0" />
                      </font>
