@@ -8,7 +8,7 @@ public class DatabaseConnection {
     public Connection getConnection() {
         String dbName = "MotelManagement";
         String dbUser = "sa";
-        String dbPassword = "26082003";
+        String dbPassword = "25042003";
         String url = "jdbc:sqlserver://localhost" + ";databaseName=" + dbName;
 
         try {

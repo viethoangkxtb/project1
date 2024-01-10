@@ -242,7 +242,7 @@ public class ClientsUIController implements Initializable {
         DatabaseConnection catConn = new DatabaseConnection();
         Connection connectDB = catConn.getConnection();
 
-        String updateQuery = "UPDATE Room SET Status = 'Used' WHERE ID = " + newClient.getRoomID() + "";
+        String updateQuery = "UPDATE Room SET Status = 'Available' WHERE ID = " + newClient.getRoomID() + "";
 
         Statement statement = connectDB.createStatement();
         statement.executeUpdate(updateQuery);

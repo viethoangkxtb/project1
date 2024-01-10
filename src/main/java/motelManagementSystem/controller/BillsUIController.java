@@ -463,17 +463,21 @@ public class BillsUIController implements Initializable {
                 updateBill.updateBill();
             }
         }
-        for (int i = 0; i < unPaidBillList.size(); i++) {
-            if (unPaidBillList.get(i).equals(bill)) {
-                unPaidBillList.set(i, updateBill);
-            }
-        }
 
-        if (updateBill.getStatus().equals("Paid") )
+        if (updateBill.getStatus().equals("Paid")) {
             unPaidBillList.remove(bill);
+        }
         else {
-            if (bill.getStatus().equals("Paid"))
+            boolean check = false;
+            for (int i = 0; i < unPaidBillList.size(); i++) {
+                if(unPaidBillList.get(i).equals(bill)) {
+                    unPaidBillList.set(i, updateBill);
+                    check = true;
+                }
+            }
+            if (!check) {
                 unPaidBillList.add(updateBill);
+            }
         }
 
         closePopup();
