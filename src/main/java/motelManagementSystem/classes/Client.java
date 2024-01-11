@@ -130,9 +130,11 @@ public class Client {
 
         String updateQuery = "UPDATE Client SET Name = N'" + name + "', RoomID = " + roomID + ", CCCD = '" + CCCD + "', " +
                 "Address = N'" + address + "', Phone = '" + phone + "' WHERE ClientID = " + clientID;
+
         try {
             Statement statement = connectDB.createStatement();
             statement.executeUpdate(updateQuery);
+
 
         } catch (Exception e) {
             e.printStackTrace();

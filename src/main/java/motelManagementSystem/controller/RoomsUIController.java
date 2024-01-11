@@ -160,6 +160,11 @@ public class RoomsUIController implements Initializable {
         allRoomList = FXCollections.observableArrayList();
         usedRoomList = FXCollections.observableArrayList();
         availableRoomList = FXCollections.observableArrayList();
+
+        FXCollections.sort(allRoomList, (room1, room2) -> Integer.compare(room1.getId(), room2.getId()));
+        FXCollections.sort(usedRoomList, (room1, room2) -> Integer.compare(room1.getId(), room2.getId()));
+        FXCollections.sort(availableRoomList, (room1, room2) -> Integer.compare(room1.getId(), room2.getId()));
+
         statusComboBox.setItems(list);
         getDataList();
 
@@ -298,6 +303,7 @@ public class RoomsUIController implements Initializable {
         electricEditTextField.setText(String.valueOf(room.getElectric()));
         extraEditTextField.setText(String.valueOf(room.getExtra()));
         descriptionEditTextField.setText(room.getDescription());
+
     }
     //Đóng Popup window
     @FXML

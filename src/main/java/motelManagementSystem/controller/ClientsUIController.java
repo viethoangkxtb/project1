@@ -11,6 +11,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.effect.BoxBlur;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Paint;
@@ -29,8 +30,6 @@ import java.util.ResourceBundle;
 public class ClientsUIController implements Initializable {
     private ObservableList<Client> clientList;
     private List<AnchorPane> frameList = new ArrayList<>();
-    @FXML
-    private VBox allClientsBox;
     private List<HBox> tripleFrameList = new ArrayList<>();
     private Client client;
     @FXML
@@ -82,6 +81,8 @@ public class ClientsUIController implements Initializable {
     public void switchToBills() throws IOException {
         App.setRoot("billsUI");
     }
+    @FXML
+    private FlowPane flowPane;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -90,9 +91,11 @@ public class ClientsUIController implements Initializable {
         FXCollections.sort(roomList);
         getDataList();
 
-        for (int i = 0; i < clientList.size(); i++) {
-            addFrame(clientList.get(i));
+        for(Client x : clientList) {
+            AnchorPane pane = createPane(x);
+            flowPane.getChildren().add(pane);
         }
+
         roomIDComboBox.setItems(roomList);
         roomIDAddComboBox.setItems(roomList);
     }
@@ -137,7 +140,7 @@ public class ClientsUIController implements Initializable {
             HBox hBox = new HBox();
             hBox.setPrefHeight(270.4);
             hBox.setSpacing(46);
-            allClientsBox.getChildren().add(hBox);
+
             tripleFrameList.add(hBox);
         }
 
@@ -205,6 +208,7 @@ public class ClientsUIController implements Initializable {
         cccdAddTextField.setText(null);
         phoneAddTextField.setText(null);
         addressAddTextField.setText(null);
+        roomIDAddComboBox.setPromptText(null);
         roomIDAddComboBox.setPromptText("Chọn phòng");
     }
 
@@ -216,6 +220,7 @@ public class ClientsUIController implements Initializable {
         mainWindow.setEffect(blur);
         nameTextField.setText(client.getName());
         roomIDComboBox.setValue(String.valueOf(client.getRoomID()));
+        roomIDComboBox.setPromptText(String.valueOf(client.getRoomID()));
         CCCDTextField.setText(client.getCCCD());
         phoneTextField.setText(client.getPhone());
         addressTextField.setText(client.getAddress());
@@ -242,10 +247,14 @@ public class ClientsUIController implements Initializable {
         DatabaseConnection catConn = new DatabaseConnection();
         Connection connectDB = catConn.getConnection();
 
-        String updateQuery = "UPDATE Room SET Status = 'Available' WHERE ID = " + newClient.getRoomID() + "";
+        String updateQuery = "UPDATE Room SET Status = 'Used' WHERE ID = " + newClient.getRoomID() + "";
 
         Statement statement = connectDB.createStatement();
         statement.executeUpdate(updateQuery);
+        roomList.remove(String.valueOf(newClient.getRoomID()));
+
+        AnchorPane pane = createPane(newClient);
+        flowPane.getChildren().add(pane);
 
         addFrame(newClient);
         closePopup();
@@ -260,6 +269,18 @@ public class ClientsUIController implements Initializable {
         updateClient.setPhone(phoneTextField.getText());
         updateClient.setAddress(addressTextField.getText());
 
+        if (updateClient.getRoomID() != client.getRoomID()) {
+            DatabaseConnection catConn = new DatabaseConnection();
+            Connection connectDB = catConn.getConnection();
+
+            String updateQuery = "UPDATE Room SET Status = 'Available' WHERE ID = " + client.getRoomID() + "";
+
+            Statement statement = connectDB.createStatement();
+            statement.executeUpdate(updateQuery);
+            updateQuery = "UPDATE Room SET Status = 'Used' WHERE ID = " + updateClient.getRoomID() + "";
+            statement.executeUpdate(updateQuery);
+        }
+
         for (int i = 0; i < clientList.size(); i++) {
             if (clientList.get(i).equals(client)) {
                 clientList.set(i, updateClient);
@@ -267,8 +288,7 @@ public class ClientsUIController implements Initializable {
 
                 // Có vấn đề
                 AnchorPane pane = createPane(updateClient);
-                tripleFrameList.get(i / 3).getChildren().set(i % 3, pane);
-                frameList.set(i, pane);
+                flowPane.getChildren().set(i, pane);
 
                 break;
             }
@@ -283,11 +303,7 @@ public class ClientsUIController implements Initializable {
         for (int i = 0; i < clientList.size(); i++) {
             if (clientList.get(i).equals(client)) {
                 clientList.remove(client);
-
-                // Có vấn đề
-                tripleFrameList.get(i / 3).getChildren().remove(i % 3);
-                frameList.remove(i);
-
+                flowPane.getChildren().remove(i);
                 break;
             }
         }
