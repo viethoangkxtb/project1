@@ -112,7 +112,7 @@ public class Client {
         DatabaseConnection catConn = new DatabaseConnection();
         Connection connectDB = catConn.getConnection();
 
-        String deleteQuery = "DELETE FROM Client WHERE ClientID = '" + clientID + "'";
+        String deleteQuery = "DELETE FROM Client WHERE ClientID = " + clientID + "";
 
         try {
             Statement statement = connectDB.createStatement();

@@ -66,34 +66,16 @@ public class ContractUIController implements Initializable {
     @FXML
     private TableColumn<Contract, Integer> depositAllColumn;
     @FXML
-    private TableColumn<Contract, String> statusAllColumn;
-    @FXML
     private TableColumn<Contract, Void> editAllColumn;
-    @FXML
-    private TableView<Contract> validContractTable;
-    @FXML
-    private TableColumn<Contract, Integer> contractIDValidColumn;
-    @FXML
-    private TableColumn<Contract, String> nameValidColumn;
-    @FXML
-    private TableColumn<Contract, String> rentalDateValidColumn;
-    @FXML
-    private TableColumn<Contract, String> rentalTimeValidColumn;
-    @FXML
-    private TableColumn<Contract, String> expiryDateValidColumn;
-    @FXML
-    private TableColumn<Contract, Integer> depositValidColumn;
-    @FXML
-    private TableColumn<Contract, String> statusValidColumn;
-    @FXML
-    private TableColumn<Contract, Void> editValidColumn;
 
     @FXML
     private TextField contractIDAddTextField;
     @FXML
+    private ComboBox<String> clientIDAddComboBox;
+    @FXML
     private TextField clientNameAddTextField;
     @FXML
-    private ComboBox<String > roomIDAddComboBox;
+    private TextField roomIDAddTextField;
     @FXML
     private TextField rentalDateAddTextField;
     @FXML
@@ -102,15 +84,16 @@ public class ContractUIController implements Initializable {
     private TextField expiryDateAddTextField;
     @FXML
     private TextField depositAddTextField;
-    @FXML
-    private ComboBox<String> statusAddComboBox;
+
 
     @FXML
     private TextField contractIDEditTextField;
     @FXML
+    private ComboBox<String> clientIDEditComboBox;
+    @FXML
     private TextField clientNameEditTextField;
     @FXML
-    private ComboBox<String> roomIDEditComboBox;
+    private TextField roomIDEditTextField;
     @FXML
     private TextField rentalDateEditTextField;
     @FXML
@@ -119,25 +102,20 @@ public class ContractUIController implements Initializable {
     private TextField expiryDateEditTextField;
     @FXML
     private TextField depositEditTextField;
-    @FXML
-    private ComboBox<String> statusEditComboBox;
-    ObservableList<String> list = FXCollections.observableArrayList("Valid", "InValid");
+
 
     private ObservableList<Contract> allContractList;
-    private ObservableList<Contract> validContractList;
-    private ObservableList<String> roomList;
+
+    private ObservableList<String> clientIDList;
     private Contract contract;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         allContractList = FXCollections.observableArrayList();
-        validContractList = FXCollections.observableArrayList();
-        roomList = FXCollections.observableArrayList();
+        clientIDList = FXCollections.observableArrayList();
 
-        FXCollections.sort(validContractList, (contract1, contract2) -> Integer.compare(contract1.getContractID(), contract2.getContractID()));
+        FXCollections.sort(allContractList, (contract1, contract2) -> Integer.compare(contract1.getContractID(), contract2.getContractID()));
 
-        statusAddComboBox.setItems(list);
-        statusEditComboBox.setItems(list);
         try {
             getDataList();
         } catch (SQLException e) {
@@ -149,26 +127,23 @@ public class ContractUIController implements Initializable {
         rentalDateAllColumn.setCellValueFactory(new PropertyValueFactory<Contract, String>("rentalDate"));
         rentalTimeAllColumn.setCellValueFactory(new PropertyValueFactory<Contract, String>("rentalTime"));
         expiryDateAllColumn.setCellValueFactory(new PropertyValueFactory<Contract, String>("expiryDate"));
-        depositAllColumn.setCellValueFactory(new PropertyValueFactory<Contract, Integer>("deposite"));
-        statusAllColumn.setCellValueFactory(new PropertyValueFactory<Contract, String>("status"));
+        depositAllColumn.setCellValueFactory(new PropertyValueFactory<Contract, Integer>("deposit"));
         allContractTable.setItems(allContractList);
 
-        contractIDValidColumn.setCellValueFactory(new PropertyValueFactory<Contract, Integer>("contractID"));
-        nameValidColumn.setCellValueFactory(new PropertyValueFactory<Contract, String>("clientName"));
-        rentalDateValidColumn.setCellValueFactory(new PropertyValueFactory<Contract, String>("rentalDate"));
-        rentalTimeValidColumn.setCellValueFactory(new PropertyValueFactory<Contract, String>("rentalTime"));
-        expiryDateValidColumn.setCellValueFactory(new PropertyValueFactory<Contract, String>("expiryDate"));
-        depositValidColumn.setCellValueFactory(new PropertyValueFactory<Contract, Integer>("deposite"));
-        statusValidColumn.setCellValueFactory(new PropertyValueFactory<Contract, String>("status"));
-        validContractTable.setItems(validContractList);
-
-        roomIDAddComboBox.setItems(roomList);
-        roomIDEditComboBox.setItems(roomList);
+        clientIDAddComboBox.setItems(clientIDList);
+        clientIDEditComboBox.setItems(clientIDList);
 
         // Khóa chỉnh sửa
+        clientNameEditTextField.setEditable(false);
+        roomIDEditTextField.setEditable(false);
+        clientNameAddTextField.setEditable(false);
+        roomIDAddTextField.setEditable(false);
+        contractIDAddTextField.setEditable(false);
+        contractIDEditTextField.setEditable(false);
+
 
         addButtonToTable(editAllColumn);
-        addButtonToTable(editValidColumn);
+
     }
 
     // Lấy dữ liệu từ database
@@ -176,8 +151,8 @@ public class ContractUIController implements Initializable {
         DatabaseConnection catConn = new DatabaseConnection();
         Connection connectDB = catConn.getConnection();
 
-        String selectAllData ="SELECT ct.*, cl.Name FROM Contract ct, Client cl , Room r" +
-                "Where ct.RoomID = r.ID AND r.ID = cl.RoomID";
+        String selectAllData ="SELECT ct.*, cl.Name, cl.RoomID FROM Contract ct, Client cl " +
+                "Where ct.ClientID = cl.ClientID";
         try {
             PreparedStatement statement = connectDB.prepareStatement(selectAllData);
             ResultSet rs = statement.executeQuery();
@@ -185,26 +160,24 @@ public class ContractUIController implements Initializable {
             while (rs.next()) {
                 Contract newContract = new Contract();
                 newContract.setContractID(rs.getInt("ID"));
+                newContract.setClientID(rs.getInt("ClientID"));
+                newContract.setClientName(rs.getString("Name"));
                 newContract.setRoomID(rs.getInt("RoomID"));
                 newContract.setRentalDate(rs.getString("RentalDate"));
                 newContract.setRentalTime(rs.getString("RentalTime"));
                 newContract.setExpiryDate(rs.getString("ExpiryDate"));
-                newContract.setDeposit(rs.getInt("Deposite"));
-                newContract.setStatus(rs.getString("Status"));
-                allContractList.add(newContract);
+                newContract.setDeposit(rs.getInt("Deposit"));
 
-                if (newContract.getStatus().equals("Valid")) {
-                    validContractList.add(newContract);
-                }
+                allContractList.add(newContract);
             }
 
-            selectAllData = "SELECT ID FROM Room Where Status = 'Used'";
+            selectAllData = "SELECT ClientID FROM Client";
             statement = connectDB.prepareStatement(selectAllData);
             rs = statement.executeQuery();
 
             while (rs.next()) {
-                String clientName = String.valueOf(rs.getInt("ID"));
-                roomList.add(clientName);
+                String clientID = String.valueOf(rs.getInt("ClientID"));
+                clientIDList.add(clientID);
             }
 
         } catch (Exception e) {
@@ -214,18 +187,20 @@ public class ContractUIController implements Initializable {
     }
 
     public void addComboBoxChange(ActionEvent event) {
-        int roomID = Integer.parseInt(roomIDAddComboBox.getValue());
+        int clientID = Integer.parseInt(clientIDAddComboBox.getValue());
 
         DatabaseConnection catConn = new DatabaseConnection();
         Connection connectDB = catConn.getConnection();
 
-        String selectQuery = "Select c.ClientID, c.Name From Client c, Room r Where r.ID = c.RoomID AND r.ID = " + roomID;
+        String selectQuery = "Select c.Name, c.RoomID, r.Money From Client c, Room r Where c.RoomID = r.ID AND c.ClientID = " + clientID;
         try {
             PreparedStatement statement = connectDB.prepareStatement(selectQuery);
             ResultSet rs = statement.executeQuery();
             rs.next();
 
             clientNameAddTextField.setText(String.valueOf(rs.getString("Name")));
+            roomIDAddTextField.setText(String.valueOf(rs.getString("RoomID")));
+            depositAddTextField.setText(String.valueOf(rs.getString("Money")));
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -234,18 +209,20 @@ public class ContractUIController implements Initializable {
     }
 
     public void editComboBoxChange(ActionEvent event) {
-        int roomID = Integer.parseInt(roomIDEditComboBox.getValue());
+        int clientID = Integer.parseInt(clientIDEditComboBox.getValue());
 
         DatabaseConnection catConn = new DatabaseConnection();
         Connection connectDB = catConn.getConnection();
 
-        String selectQuery = "Select c., c.Name From Client c, Room r Where r.ID = c.RoomID AND r.ID = " + roomID;
+        String selectQuery = "Select c.Name, c.RoomID, r.Money From Client c, Room r Where c.RoomID = r.ID AND c.ClientID = " + clientID;
         try {
             PreparedStatement statement = connectDB.prepareStatement(selectQuery);
             ResultSet rs = statement.executeQuery();
             rs.next();
 
-            clientNameAddTextField.setText(String.valueOf(rs.getString("ClientID")));
+            clientNameEditTextField.setText(String.valueOf(rs.getString("Name")));
+            roomIDEditTextField.setText(String.valueOf(rs.getString("RoomID")));
+            depositEditTextField.setText(String.valueOf(rs.getString("Money")));
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -292,13 +269,15 @@ public class ContractUIController implements Initializable {
         BoxBlur blur = new BoxBlur(5, 5, 3);
         mainWindow.setEffect(blur);
         contractIDAddTextField.setText(null);
+        clientIDAddComboBox.setValue(null);
+        clientIDAddComboBox.setPromptText("Chọn Khách");
         clientNameAddTextField.setText(null);
-        roomIDAddComboBox.setValue("Chọn phòng");
+        roomIDAddTextField.setText(null);
         rentalDateAddTextField.setText(null);
         rentalTimeAddTextField.setText(null);
         expiryDateAddTextField.setText(null);
         depositAddTextField.setText(null);
-        statusAddComboBox.setValue("UnPaid");
+
     }
 
     //Mở của sổ chỉnh sửa hợp đồng
@@ -309,13 +288,13 @@ public class ContractUIController implements Initializable {
         BoxBlur blur = new BoxBlur(5, 5, 3);
         mainWindow.setEffect(blur);
         contractIDEditTextField.setText(String.valueOf(contract.getContractID()));
+        clientIDEditComboBox.setValue(String.valueOf(contract.getClientID()));
         clientNameEditTextField.setText(String.valueOf(contract.getClientName()));
-        roomIDEditComboBox.setValue(String.valueOf(contract.getRoomID()));
+        roomIDEditTextField.setText(String.valueOf(contract.getRoomID()));
         rentalDateEditTextField.setText(String.valueOf(contract.getRentalDate()));
         rentalTimeEditTextField.setText(String.valueOf(contract.getRentalTime()));
         expiryDateEditTextField.setText(String.valueOf(contract.getExpiryDate()));
         depositEditTextField.setText(String.valueOf(contract.getDeposit()));
-        statusEditComboBox.setValue(String.valueOf(contract.getStatus()));
 
     }
     //Đóng Popup window
@@ -330,27 +309,23 @@ public class ContractUIController implements Initializable {
     public void addContract (ActionEvent event) throws SQLException {
         Contract newContract = new Contract();
 
-        newContract.setContractID(Integer.parseInt(contractIDAddTextField.getText()));
+        newContract.setClientID(Integer.parseInt(clientIDAddComboBox.getValue()));
         newContract.setClientName(clientNameAddTextField.getText());
-        newContract.setRoomID(Integer.parseInt(roomIDAddComboBox.getValue()));
+        newContract.setRoomID(Integer.parseInt(roomIDAddTextField.getText()));
         newContract.setRentalDate(rentalDateAddTextField.getText());
         newContract.setRentalTime(rentalTimeAddTextField.getText());
         newContract.setExpiryDate(expiryDateAddTextField.getText());
         newContract.setDeposit(Integer.parseInt(depositAddTextField.getText()));
-        newContract.setStatus(statusAddComboBox.getValue());
+
 
         allContractList.add(newContract);
 
-        if (statusAddComboBox.getValue().equals("Valid")) {
-            validContractList.add(newContract);
-        }
         newContract.addContract();
 
         DatabaseConnection catConn = new DatabaseConnection();
         Connection connectDB = catConn.getConnection();
 
-        String selectAllData = "SELECT ID FROM Contract Where ClientID = " + newContract.getRoomID();
-
+        String selectAllData = "SELECT ID FROM Contract Where ClientID = " + newContract.getClientID();
         PreparedStatement statement = connectDB.prepareStatement(selectAllData);
         ResultSet rs = statement.executeQuery();
         rs.next();
@@ -359,18 +334,18 @@ public class ContractUIController implements Initializable {
         closePopup();
     }
 
-    //Lưu lại thay đổi Bill
+    //Lưu lại thay đổi Contract
     @FXML
     public void applyChanges (ActionEvent event) {
         Contract updateContract = new Contract();
         updateContract.setContractID(Integer.parseInt(contractIDEditTextField.getText()));
         updateContract.setClientName(clientNameEditTextField.getText());
-        updateContract.setRoomID(Integer.parseInt(roomIDEditComboBox.getValue()));
+        updateContract.setClientID(Integer.parseInt(clientIDEditComboBox.getValue()));
+        updateContract.setRoomID(Integer.parseInt(roomIDEditTextField.getText()));
         updateContract.setRentalDate(rentalDateEditTextField.getText());
         updateContract.setRentalTime(rentalTimeEditTextField.getText());
         updateContract.setExpiryDate(expiryDateEditTextField.getText());
         updateContract.setDeposit(Integer.parseInt(depositEditTextField.getText()));
-        updateContract.setStatus(statusEditComboBox.getValue());
         for (int i = 0; i < allContractList.size(); i++) {
             if (allContractList.get(i).equals(contract)) {
                 allContractList.set(i, updateContract);
@@ -378,41 +353,6 @@ public class ContractUIController implements Initializable {
             }
         }
 
-        if (updateContract.getStatus().equals("InValid")) {
-            validContractList.remove(contract);
-        }
-        else {
-            boolean check = false;
-            for (int i = 0; i < validContractList.size(); i++) {
-                if(validContractList.get(i).equals(contract)) {
-                    validContractList.set(i, updateContract);
-                    check = true;
-                }
-            }
-            if (!check) {
-                validContractList.add(updateContract);
-            }
-        }
-
         closePopup();
     }
-
-    // Button chuyển sang bảng All Contract
-    @FXML
-    private void switchAllTable (ActionEvent event) {
-        if (validContractTable.isVisible()) {
-            validContractTable.setVisible(false);
-            allContractTable.setVisible(true);
-        }
-    }
-    @FXML
-    private void switchValidTable (ActionEvent event) {
-        if (allContractTable.isVisible()) {
-            validContractTable.setVisible(true);
-            allContractTable.setVisible(false);
-        }
-    }
-
-
-
 }

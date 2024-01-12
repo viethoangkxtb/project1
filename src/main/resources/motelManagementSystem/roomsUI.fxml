@@ -190,6 +190,17 @@
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                         </TableView>
+                        <Text layoutX="730.0" layoutY="135.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Nguyen Viet Hoang - 20215384" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="70.0">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                        </Text>
+                        <Text layoutX="795.0" layoutY="36.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Instructor: Le Thi Hoa" AnchorPane.topAnchor="20.0">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                        </Text>
+                        <Button layoutX="698.0" layoutY="118.0" mnemonicParsing="false" onAction="#thongKe" text="Thống kê" />
                      </children>
                   </AnchorPane>
                   <AnchorPane fx:id="addWindow" prefHeight="655.0" prefWidth="717.0" visible="false">
@@ -397,6 +408,38 @@
                         </VBox>
                      </children>
                   </AnchorPane>
+                  <AnchorPane fx:id="thongKeWindow" layoutX="175.0" layoutY="253.0" prefHeight="426.0" prefWidth="466.0" visible="false">
+                     <children>
+                        <VBox prefHeight="372.0" prefWidth="342.0">
+                           <children>
+                              <HBox prefHeight="30.0" prefWidth="342.0">
+                                 <children>
+                                    <Label prefHeight="25.0" prefWidth="110.0" text="Tổng số phòng" />
+                                    <TextField fx:id="allRoom" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="30.0" prefWidth="342.0">
+                                 <children>
+                                    <Label prefHeight="25.0" prefWidth="110.0" text="Số phòng đã dùng" />
+                                    <TextField fx:id="usedRoom" />
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="30.0" prefWidth="342.0">
+                                 <children>
+                                    <Label prefHeight="25.0" prefWidth="110.0" text="Số phòng trống" />
+                                    <TextField fx:id="availableRoom" />
+                                 </children>
+                              </HBox>
+                              <Button mnemonicParsing="false" onAction="#closePopup" text="Cancel" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </AnchorPane>
+                  <Text layoutX="767.0" layoutY="63.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Project 1 - 733501 - IT3150 " AnchorPane.topAnchor="45.0">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Text>
                </children>
             </AnchorPane>
          </children>

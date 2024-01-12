@@ -141,6 +141,26 @@
                            </content>
                         </ScrollPane>
                         <Button layoutX="358.0" layoutY="52.0" mnemonicParsing="false" onAction="#openAddWindow" text="Add New Client" />
+                        <Text layoutX="768.0" layoutY="121.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Nguyen Viet Hoang - 20215384" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="70.0">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                        </Text>
+                        <Text layoutX="794.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Instructor: Le Thi Hoa" AnchorPane.topAnchor="20.0">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                        </Text>
+                        <Text layoutX="766.0" layoutY="54.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Project 1 - 733501 - IT3150 " AnchorPane.topAnchor="45.0">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                        </Text>
+                        <Label fx:id="thongKe" layoutX="100.0" layoutY="88.0" text="Label">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
                      </children>
                   </AnchorPane>
                   <AnchorPane fx:id="addWindow" prefHeight="200.0" prefWidth="200.0" style="-fx-view-order: 0;" visible="false" AnchorPane.bottomAnchor="100.0" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="100.0" AnchorPane.topAnchor="100.0">
