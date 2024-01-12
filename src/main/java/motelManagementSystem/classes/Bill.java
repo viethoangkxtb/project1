@@ -2,9 +2,7 @@ package motelManagementSystem.classes;
 
 import motelManagementSystem.DatabaseConnection;
 
-import java.sql.Connection;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 
 public class Bill {
     private int billID;
@@ -139,5 +137,44 @@ public class Bill {
             e.printStackTrace();
             e.getCause();
         }
+    }
+    public String getBill() {
+        String text = "null";
+        DatabaseConnection catConn = new DatabaseConnection();
+        Connection connectDB = catConn.getConnection();
+
+        String updateQuery = "SELECT r.* FROM Bill b, Room r WHERE b.RoomID = r.ID AND b.RoomID = " + roomID;
+        try (PreparedStatement preparedStatement = connectDB.prepareStatement(updateQuery)) {
+            ResultSet resultSet = preparedStatement.executeQuery();
+
+            // Xử lý kết quả
+            while (resultSet.next()) {
+                String money = null, electric = null, water = null, extra = null;
+
+                money = String.valueOf(resultSet.getInt("Money"));
+                electric = String.valueOf(resultSet.getInt("Electric"));
+                water = String.valueOf(resultSet.getInt("Water"));
+                extra = String.valueOf(resultSet.getInt("Extra"));
+
+                text = "Bill ID: " + String.valueOf(billID) + "\n"
+                        + "Room ID: " + String.valueOf(roomID) + "\n"
+                        + "Tiền thuê phòng: " + money + "\n"
+                        + "Tiền điện (1kWh): " + electric + "\n"
+                        + "Số điện đã dùng: " + String.valueOf(kwh) + "\n"
+                        + "Tiền nước: " + water + "\n"
+                        + "Tiền phụ phí: " + extra + "\n"
+                        + "Tổng tiền: " + String.valueOf(total) + "\n"
+                        + "Tháng: " + String.valueOf(thang) + "  "
+                        + "Năm: " + String.valueOf(nam) + "\n"
+                        + "Ngày thu tiền: " + String.valueOf(ngayThuTien) + "\n"
+                        + "-----------------------------------";;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        System.out.println(text);
+
+        return text;
     }
 }

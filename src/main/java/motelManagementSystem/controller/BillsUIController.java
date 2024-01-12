@@ -11,11 +11,15 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.effect.BoxBlur;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
 import javafx.util.Callback;
 import motelManagementSystem.App;
 import motelManagementSystem.DatabaseConnection;
 import motelManagementSystem.classes.Bill;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
 import java.sql.Connection;
@@ -23,6 +27,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ResourceBundle;
+
 
 public class BillsUIController implements Initializable {
     @FXML
@@ -135,10 +140,35 @@ public class BillsUIController implements Initializable {
     private ComboBox<String> statusEditComboBox;
     @FXML
     private TextField ngayThuTienEditTextField;
+
+    @FXML
+    private AnchorPane thongKeWindow;
+    @FXML
+    private TextField allBill;
+    @FXML
+    private TextField paidBill;
+    @FXML
+    private TextField unPaidBill;
+    @FXML
+    private TextField paidMoney;
+    @FXML
+    private TextField unPaidMoney;
+    @FXML
+    private VBox vBox;
+
+    private int tatCaMoney;
+    private int chuaTraMoney;
+
     private ObservableList<Bill> allBillList;
     private ObservableList<Bill> unPaidBillList;
     private ObservableList<String> roomList;
     private Bill bill;
+
+    @FXML
+    private Button saveButton;
+
+    private static final String FILE_PATH = "bill.txt";
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -147,6 +177,8 @@ public class BillsUIController implements Initializable {
         roomList = FXCollections.observableArrayList();
 
         FXCollections.sort(unPaidBillList, (bill1, bill2) -> Integer.compare(bill1.getBillID(), bill2.getBillID()));
+        FXCollections.sort(allBillList, (bill1, bill2) -> Integer.compare(bill1.getBillID(), bill2.getBillID()));
+
 
         statusAddComboBox.setItems(list);
         statusEditComboBox.setItems(list);
@@ -154,6 +186,12 @@ public class BillsUIController implements Initializable {
             getDataList();
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }
+        for (int i = 0; i < allBillList.size(); i++) {
+            if (allBillList.get(i).getStatus().equals("UnPaid")) {
+                chuaTraMoney = chuaTraMoney + allBillList.get(i).getTotal();
+            }
+            tatCaMoney = tatCaMoney + allBillList.get(i).getTotal();
         }
 
         billIDColumn.setCellValueFactory(new PropertyValueFactory<Bill, Integer>("billID"));
@@ -411,6 +449,7 @@ public class BillsUIController implements Initializable {
         addWindow.setVisible(false);
         editWindow.setVisible(false);
         mainWindow.setDisable(false);
+        thongKeWindow.setVisible(false);
         mainWindow.setEffect(null);
     }
 
@@ -499,5 +538,34 @@ public class BillsUIController implements Initializable {
         }
     }
     // Button chuyển sang bảng Paid Bill
+    @FXML
+    public void openThongKeWindow() {
+        mainWindow.setDisable(true);
+        thongKeWindow.setVisible(true);
+        BoxBlur blur = new BoxBlur(5, 5, 3);
+        mainWindow.setEffect(blur);
+        allBill.setText(String.valueOf(allBillList.size()));
+        paidBill.setText(String.valueOf(allBillList.size() - unPaidBillList.size()));
+        unPaidBill.setText(String.valueOf(unPaidBillList.size()));
+        paidMoney.setText(String.valueOf(tatCaMoney - chuaTraMoney));
+        unPaidMoney.setText(String.valueOf(chuaTraMoney));
+
+        allBill.setEditable(false);
+        paidBill.setEditable(false);
+        unPaidBill.setEditable(false);
+        paidMoney.setEditable(false);
+        unPaidMoney.setEditable(false);
+    }
+
+    @FXML
+    public void xuatHoaDon() {
+        String txt = bill.getBill();
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("bill.txt"))) {
+            writer.write(txt);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
 
 }

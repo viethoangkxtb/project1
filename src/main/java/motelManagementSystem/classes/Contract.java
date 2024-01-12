@@ -1,26 +1,41 @@
 package motelManagementSystem.classes;
 
+import motelManagementSystem.DatabaseConnection;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Statement;
+
 public class Contract {
     private int contractID;
+    private int clientID;
+    private String clientName;
     private int roomID;
     private String rentalDate;
     private String rentalTime;
     private String expiryDate;
     private int deposit;
-    private String status;
 
-    private String clientName;
     public Contract() {
     }
 
-    public Contract(int contractID, int roomID, String rentalDate, String rentalTime, String expiryDate, int deposit, String status) {
+    public Contract(int contractID, int clientID, String clientName, int roomID, String rentalDate, String rentalTime, String expiryDate, int deposit) {
         this.contractID = contractID;
-        this.roomID = roomID;
+        this.clientID = clientID;
+        this.clientName = clientName;
         this.rentalDate = rentalDate;
         this.rentalTime = rentalTime;
         this.expiryDate = expiryDate;
         this.deposit = deposit;
-        this.status = status;
+        this.roomID = roomID;
+    }
+
+    public int getRoomID() {
+        return roomID;
+    }
+
+    public void setRoomID(int roomID) {
+        this.roomID = roomID;
     }
 
     public int getContractID() {
@@ -31,12 +46,20 @@ public class Contract {
         this.contractID = contractID;
     }
 
-    public int getRoomID() {
-        return roomID;
+    public int getClientID() {
+        return clientID;
     }
 
-    public void setRoomID(int roomID) {
-        this.roomID = roomID;
+    public void setClientID(int clientID) {
+        this.clientID = clientID;
+    }
+
+    public String getClientName() {
+        return clientName;
+    }
+
+    public void setClientName(String clientName) {
+        this.clientName = clientName;
     }
 
     public String getRentalDate() {
@@ -70,27 +93,43 @@ public class Contract {
     public void setDeposit(int deposit) {
         this.deposit = deposit;
     }
+    public void addContract() throws SQLException{
+        DatabaseConnection catConn = new DatabaseConnection();
+        Connection connectDB = catConn.getConnection();
 
-    public String getStatus() {
-        return status;
-    }
+        String insertQuery = "INSERT INTO Contract(ClientID, RentalDate, RentalTime, ExpiryDate, Deposit) VALUES " +
+                "('" + clientID + "', N'" + rentalDate + "', N'" + rentalTime + "', N'" + expiryDate + "', '" + deposit  + "')";
 
-    public void setStatus(String status) {
-        this.status = status;
-    }
+        try {
+            Statement statement = connectDB.createStatement();
+            statement.executeUpdate(insertQuery);
 
-    public String getClientName() {
-        return clientName;
-    }
-
-    public void setClientName(String clientName) {
-        this.clientName = clientName;
-    }
-    public void addContract() {
-
+        } catch (Exception e) {
+            e.printStackTrace();
+            e.getCause();
+        }
     }
 
     public void updateContract() {
+        DatabaseConnection catConn = new DatabaseConnection();
+        Connection connectDB = catConn.getConnection();
+
+        String updateQuery = "UPDATE Contract \n" +
+                "SET ClientID = '" + clientID + "', \n" +
+                "    RentalDate = '" + rentalDate + "', \n" +
+                "    RentalTime = '" + rentalTime + "', \n" +
+                "    ExpiryDate = '" + expiryDate + "', \n" +
+                "    Deposit = '" + deposit + "' \n" +
+                "WHERE ID = " + contractID + ";";
+
+        try {
+            Statement statement = connectDB.createStatement();
+            statement.executeUpdate(updateQuery);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            e.getCause();
+        }
 
     }
 }

@@ -58,6 +58,8 @@ public class ClientsUIController implements Initializable {
     private TextField addressAddTextField;
     @FXML
     private ComboBox <String> roomIDAddComboBox;
+    @FXML
+    private Label thongKe;
     private ObservableList<String> roomList;
 
 
@@ -98,6 +100,7 @@ public class ClientsUIController implements Initializable {
 
         roomIDComboBox.setItems(roomList);
         roomIDAddComboBox.setItems(roomList);
+        thongKe.setText("Số khách hàng: " + String.valueOf(clientList.size()));
     }
 
     private void getDataList() {
@@ -318,4 +321,5 @@ public class ClientsUIController implements Initializable {
 
         closePopup();
     }
+
 }

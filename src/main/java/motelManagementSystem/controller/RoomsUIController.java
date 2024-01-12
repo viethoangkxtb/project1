@@ -32,6 +32,8 @@ public class RoomsUIController implements Initializable {
     @FXML
     private AnchorPane addWindow;
     @FXML
+    private AnchorPane thongKeWindow;
+    @FXML
     private TableView<Room> allRoomsTable;
     @FXML
     private TableView<Room> usedRoomsTable;
@@ -130,6 +132,13 @@ public class RoomsUIController implements Initializable {
     private ObservableList<Room> usedRoomList;
     private ObservableList<Room> availableRoomList;
     private Room room;
+
+    @FXML
+    private TextField allRoom;
+    @FXML
+    private TextField usedRoom;
+    @FXML
+    private TextField availableRoom;
 
     public RoomsUIController() {
     }
@@ -310,6 +319,7 @@ public class RoomsUIController implements Initializable {
     public void closePopup() {
         addWindow.setVisible(false);
         editWindow.setVisible(false);
+        thongKeWindow.setVisible(false);
         mainWindow.setDisable(false);
         mainWindow.setEffect(null);
     }
@@ -424,4 +434,17 @@ public class RoomsUIController implements Initializable {
         }
     }
 
+    @FXML
+    private void thongKe (ActionEvent event) {
+        mainWindow.setDisable(true);
+        thongKeWindow.setVisible(true);
+        BoxBlur blur = new BoxBlur(5, 5, 3);
+        mainWindow.setEffect(blur);
+        allRoom.setEditable(false);
+        allRoom.setText(String.valueOf(allRoomList.size()));
+        usedRoom.setEditable(false);
+        usedRoom.setText(String.valueOf(usedRoomList.size()));
+        availableRoom.setEditable(false);
+        availableRoom.setText(String.valueOf(availableRoomList.size()));
+    }
 }
