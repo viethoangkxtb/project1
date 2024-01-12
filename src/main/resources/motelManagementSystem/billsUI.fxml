@@ -131,14 +131,14 @@
                   <AnchorPane fx:id="mainWindow" prefHeight="690.0" prefWidth="750.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                      <children>
                         <TableView fx:id="allTable" prefHeight="200.0" prefWidth="200.0" visible="false" AnchorPane.bottomAnchor="42.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="250.0" AnchorPane.topAnchor="182.0">
-                          <columns>
-                            <TableColumn fx:id="billIDColumn" text="BillID" />
-                            <TableColumn fx:id="nameColumn" prefWidth="120.0" text="Name" />
+                           <columns>
+                              <TableColumn fx:id="billIDColumn" text="BillID" />
+                              <TableColumn fx:id="nameColumn" prefWidth="120.0" text="Name" />
                               <TableColumn fx:id="roomIDColumn" text="RoomID" />
                               <TableColumn fx:id="totalColumn" text="Total" />
                               <TableColumn fx:id="statusColumn" text="Status" />
                               <TableColumn fx:id="editColumn" prefWidth="50.0" text="All Bills" />
-                          </columns>
+                           </columns>
                            <columnResizePolicy>
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
