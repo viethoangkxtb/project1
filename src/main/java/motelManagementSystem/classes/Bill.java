@@ -15,6 +15,8 @@ public class Bill {
     private String status;
     private String ngayThuTien;
 
+    // Test
+    // Test 2
     public Bill() {
     }
 
